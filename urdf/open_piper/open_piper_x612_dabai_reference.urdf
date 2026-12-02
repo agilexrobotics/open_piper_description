@@ -1,0 +1,197 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="open_piper_x612_dabai_reference">
+  <!--Semantic body frames; all joints fixed. No optical calibration or dynamics inferred.-->
+  <link name="base_link">
+    <visual name="base_link_visual_0">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x612_dabai/shape_003_m_d088_180003_a.stl" />
+      </geometry>
+      <material name="base_link_material_0">
+        <color rgba="0.52 0.55 0.6 1" />
+      </material>
+      <origin xyz="-0.0705 0 -0.00679999957718" rpy="1.57079632679 0 -1.57079632679" />
+    </visual>
+    <visual name="base_link_visual_1">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x612_dabai/shape_012_n_612.stl" />
+      </geometry>
+      <material name="base_link_material_1">
+        <color rgba="0.52 0.55 0.6 1" />
+      </material>
+      <origin xyz="0.112 0 0.00020000042282" rpy="1.57079632679 0 1.57079632679" />
+    </visual>
+  </link>
+  <link name="left_arm_base_link">
+    <visual name="left_arm_base_link_visual_0">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x612_dabai/shape_005_m_coma_340012_b.stl" />
+      </geometry>
+      <material name="left_arm_base_link_material_0">
+        <color rgba="0.52 0.55 0.6 1" />
+      </material>
+      <origin xyz="-0.026277973429 -0.000526068763849 0.0728281438842" rpy="1.67959324251 -0.000483313232539 -1.56587593963" />
+    </visual>
+    <visual name="left_arm_base_link_visual_1">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x612_dabai/shape_008_piper_x.stl" />
+      </geometry>
+      <material name="left_arm_base_link_material_1">
+        <color rgba="0.75 0.77 0.8 1" />
+      </material>
+      <origin xyz="0 0 0.00400000042282" rpy="1.57079632679 0 -1.57079632679" />
+    </visual>
+    <visual name="left_arm_base_link_visual_2">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x612_dabai/shape_009_component.stl" />
+      </geometry>
+      <material name="left_arm_base_link_material_2">
+        <color rgba="0.24 0.26 0.29 1" />
+      </material>
+      <origin xyz="0.0978847534798 -4.43771018488e-07 0.21808159194" rpy="1.43276561215 -0.78061991442 1.66824329958" />
+    </visual>
+  </link>
+  <link name="left_gripper_link">
+    <visual name="left_gripper_link_visual_0">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x612_dabai/shape_010_component.stl" />
+      </geometry>
+      <material name="left_gripper_link_material_0">
+        <color rgba="0.24 0.26 0.29 1" />
+      </material>
+      <origin xyz="-0.00733707998265 -0.00192130415031 -0.0112533483427" rpy="-1.5707963268 1.47288335576 0" />
+    </visual>
+  </link>
+  <link name="right_arm_base_link">
+    <visual name="right_arm_base_link_visual_0">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x612_dabai/shape_005_m_coma_340012_b.stl" />
+      </geometry>
+      <material name="right_arm_base_link_material_0">
+        <color rgba="0.52 0.55 0.6 1" />
+      </material>
+      <origin xyz="-0.026277973429 -0.000526068763849 0.0728281438842" rpy="1.67959324251 -0.000483313232542 -1.56587593963" />
+    </visual>
+    <visual name="right_arm_base_link_visual_1">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x612_dabai/shape_008_piper_x.stl" />
+      </geometry>
+      <material name="right_arm_base_link_material_1">
+        <color rgba="0.75 0.77 0.8 1" />
+      </material>
+      <origin xyz="0 0 0.00400000042282" rpy="1.57079632679 0 -1.57079632679" />
+    </visual>
+    <visual name="right_arm_base_link_visual_2">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x612_dabai/shape_009_component.stl" />
+      </geometry>
+      <material name="right_arm_base_link_material_2">
+        <color rgba="0.24 0.26 0.29 1" />
+      </material>
+      <origin xyz="0.0978847534798 -4.43771018543e-07 0.21808159194" rpy="1.43276561215 -0.78061991442 1.66824329958" />
+    </visual>
+  </link>
+  <link name="right_gripper_link">
+    <visual name="right_gripper_link_visual_0">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x612_dabai/shape_010_component.stl" />
+      </geometry>
+      <material name="right_gripper_link_material_0">
+        <color rgba="0.24 0.26 0.29 1" />
+      </material>
+      <origin xyz="-0.00733707998265 -0.00192130415031 -0.0112533483427" rpy="-1.5707963268 1.47288335576 0" />
+    </visual>
+  </link>
+  <link name="left_wrist_camera_link">
+    <visual name="left_wrist_camera_link_visual_0">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x612_dabai/shape_006_component_body.stl" />
+      </geometry>
+      <material name="left_wrist_camera_link_material_0">
+        <color rgba="0.52 0.55 0.6 1" />
+      </material>
+      <origin xyz="-0.367031403267 -0.00706206131814 -0.951607176645" rpy="1.82194955032 0.00163793070215 1.5712165716" />
+    </visual>
+  </link>
+  <link name="right_wrist_camera_link">
+    <visual name="right_wrist_camera_link_visual_0">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x612_dabai/shape_006_component_body.stl" />
+      </geometry>
+      <material name="right_wrist_camera_link_material_0">
+        <color rgba="0.52 0.55 0.6 1" />
+      </material>
+      <origin xyz="-0.367031403267 -0.00706206131814 -0.951607176645" rpy="1.82194955032 0.00163793070215 1.5712165716" />
+    </visual>
+  </link>
+  <link name="mast_camera_link">
+    <visual name="mast_camera_link_visual_0">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x612_dabai/shape_006_component_body.stl" />
+      </geometry>
+      <material name="mast_camera_link_material_0">
+        <color rgba="0.52 0.55 0.6 1" />
+      </material>
+      <origin xyz="-0.800444575501 -0.00534914247692 -0.632121832056" rpy="2.35619449019 0 1.57079632679" />
+    </visual>
+  </link>
+  <link name="mast_link">
+    <visual name="mast_link_visual_0">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x612_dabai/shape_002_component.stl" />
+      </geometry>
+      <material name="mast_link_material_0">
+        <color rgba="0.52 0.55 0.6 1" />
+      </material>
+      <origin xyz="0 0 0" rpy="0 -1.57079632679 -1.57079632679" />
+    </visual>
+    <visual name="mast_link_visual_1">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x612_dabai/shape_004_m_d088_180005_a.stl" />
+      </geometry>
+      <material name="mast_link_material_1">
+        <color rgba="0.52 0.55 0.6 1" />
+      </material>
+      <origin xyz="0.0284826073611 -0.015 0.52102724286" rpy="1.57079632679 0 -3.14159265359" />
+    </visual>
+  </link>
+  <joint name="left_arm_base_link_mount_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="left_arm_base_link" />
+    <origin xyz="0 0.306 0" rpy="0 0 0" />
+  </joint>
+  <joint name="left_gripper_link_mount_joint" type="fixed">
+    <parent link="left_arm_base_link" />
+    <child link="left_gripper_link" />
+    <origin xyz="0.170666127216 -4.43771018876e-07 0.227814455684" rpy="0 0 0" />
+  </joint>
+  <joint name="right_arm_base_link_mount_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="right_arm_base_link" />
+    <origin xyz="0 -0.306 0" rpy="0 0 0" />
+  </joint>
+  <joint name="right_gripper_link_mount_joint" type="fixed">
+    <parent link="right_arm_base_link" />
+    <child link="right_gripper_link" />
+    <origin xyz="0.170666127216 -4.43771018876e-07 0.227814455684" rpy="0 0 0" />
+  </joint>
+  <joint name="left_wrist_camera_link_mount_joint" type="fixed">
+    <parent link="left_arm_base_link" />
+    <child link="left_wrist_camera_link" />
+    <origin xyz="0.119908684569 0.0109995006676 0.292849840048" rpy="0 0 0" />
+  </joint>
+  <joint name="right_wrist_camera_link_mount_joint" type="fixed">
+    <parent link="right_arm_base_link" />
+    <child link="right_wrist_camera_link" />
+    <origin xyz="0.119908684569 0.0109995006676 0.292849840048" rpy="0 0 0" />
+  </joint>
+  <joint name="mast_camera_link_mount_joint" type="fixed">
+    <parent link="mast_link" />
+    <child link="mast_camera_link" />
+    <origin xyz="0.0639407635591 -5.88582092786e-10 0.501719951224" rpy="0 0 0" />
+  </joint>
+  <joint name="mast_link_mount_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="mast_link" />
+    <origin xyz="-0.07 0 0.0102000004228" rpy="0 0 0" />
+  </joint>
+</robot>

@@ -1,0 +1,25 @@
+test_all_stls_have_valid_finite_metre_vertices (test_open_piper.AllConfigurationTests) ... ok
+test_all_xacros_equivalent_to_standalone_urdf (test_open_piper.AllConfigurationTests) ... ok
+test_catalog_and_all_three_model_trees (test_open_piper.AllConfigurationTests) ... ok
+test_initial_fixed_accessories_match_cad_and_follow_wrists (test_open_piper.AllConfigurationTests) ... ok
+test_spacing_and_camera_physical_dimensions (test_open_piper.AllConfigurationTests) ... ok
+test_camera_body_excludes_metre_sized_field_of_view (test_open_piper.GeneratedSampleTests) ... ok
+test_meshes_exist_and_defaults_respect_limits (test_open_piper.GeneratedSampleTests) ... ok
+test_single_connected_root_and_twelve_revolute_joints (test_open_piper.GeneratedSampleTests) ... ok
+test_xacro_and_expanded_artifact_are_equivalent (test_open_piper.GeneratedSampleTests) ... ok
+test_prefixes_references_and_does_not_mutate_source (test_open_piper.PrefixedArmTests) ... ok
+test_round_trip_including_gimbal_lock (test_open_piper.RotationTests) ... ok
+test_articulated_accessory_geometry_preserves_source_positions (test_open_piper.SemanticFrameTests) ... ok
+test_camera_frames_center_physical_mesh_not_definition_origin (test_open_piper.SemanticFrameTests) ... ok
+test_fixed_geometry_is_source_cad_with_compensated_mesh_origins (test_open_piper.SemanticFrameTests) ... ok
+test_original_joint_axes_limits_and_inertias_unchanged (test_open_piper.SemanticFrameTests) ... ok
+test_uniform_names_no_cad_frames_and_declared_side_convention (test_open_piper.SemanticFrameTests) ... ok
+test_mesh_bytes_and_vendored_source_hashes_preserved (test_open_piper.StandalonePackageTests) ... ok
+test_model_resources_resolve_inside_standalone_package (test_open_piper.StandalonePackageTests) ... ok
+test_plain_and_zero_padded (test_open_piper.StepEnvelopeTests) ... ok
+test_rejects_bad_envelopes (test_open_piper.StepEnvelopeTests) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 7.827s
+
+OK

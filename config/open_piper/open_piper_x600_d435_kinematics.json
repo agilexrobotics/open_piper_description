@@ -1,0 +1,454 @@
+{
+  "model": "open_piper_x600_d435",
+  "arm_type": "piper_x",
+  "camera_type": "d435",
+  "status": "VISUALIZATION PROTOTYPE, NOT hardware/dynamics ready",
+  "source_sha256": "87baad6ecdbff9072eb33986b3c80110ce375c0bd009cf4335ea478b52aa04bc",
+  "arms": [
+    {
+      "side": "left",
+      "base_pose_cad_m": [
+        [
+          6.982962677686267e-15,
+          1.0,
+          0.0,
+          0.29867871354153114
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.007380302943605595
+        ],
+        [
+          1.0,
+          -6.982962677686267e-15,
+          0.0,
+          0.007999999999999952
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "flange_pose_cad_m": [
+        [
+          0.7071067811865424,
+          -0.7071067811865527,
+          7.476872690899764e-15,
+          0.2986782697705133
+        ],
+        [
+          0.7037199895925247,
+          0.7037199895925154,
+          0.09775659822133244,
+          0.21070128899613733
+        ],
+        [
+          -0.06912435350803874,
+          -0.06912435350802718,
+          0.9952103533947951,
+          0.10588475347978904
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "wrist_pose_cad_m": [
+        [
+          -0.9999999999997443,
+          -7.148103983690222e-07,
+          -4.905897356600778e-10,
+          0.2986782698461305
+        ],
+        [
+          7.11372122521833e-07,
+          -0.9952567148042842,
+          0.09728346024107529,
+          0.2107442877518265
+        ],
+        [
+          -7.00274916982711e-08,
+          0.09728346024105002,
+          0.9952567148045386,
+          0.1058790203328884
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "alignment": {
+        "method": "axis-aligned housing bounding-box and robust surface matching",
+        "status": "geometric estimate, NOT manufacturer calibration",
+        "cad_base_region": 3,
+        "cad_composite_base_regions": [],
+        "urdf_base_to_cad_arm_m": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -0.004000000422820442
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "surface_error_median_m": 1.1048410418479796e-06,
+        "surface_error_p95_m": 0.005600001662969589,
+        "geometry_identical": false
+      },
+      "ik": {
+        "position_error_m": 4.337928035602527e-05,
+        "normal_angle_error_rad": 0.00047540396862452114,
+        "flange_roll": "NOT inferred; joint6 initial value is 0 and CAD attachments retain their relative rotation",
+        "target_frame_assumption": "CAD flange origin and normal used as geometric wrist target; manufacturer NOT verified"
+      },
+      "wrist_frame_identification": {
+        "method": "separately named CAD flange definition frame"
+      },
+      "locked_gripper_source": "夹爪简化装配",
+      "base_pose_robot_m": [
+        [
+          1.0,
+          -6.982962677686267e-15,
+          0.0,
+          -1.0824674490095276e-15
+        ],
+        [
+          6.982962677686267e-15,
+          1.0,
+          0.0,
+          0.2999999999999998
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "side": "right",
+      "base_pose_cad_m": [
+        [
+          6.982962677686267e-15,
+          1.0,
+          0.0,
+          -0.3013212864584685
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          -0.007380302943605595
+        ],
+        [
+          1.0,
+          -6.982962677686267e-15,
+          0.0,
+          0.008000000000002117
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "flange_pose_cad_m": [
+        [
+          0.7071067811865424,
+          -0.7071067811865527,
+          7.476872690899764e-15,
+          -0.30132173022948633
+        ],
+        [
+          0.7037199895925247,
+          0.7037199895925154,
+          0.09775659822133244,
+          0.21070128899613733
+        ],
+        [
+          -0.06912435350803874,
+          -0.06912435350802718,
+          0.9952103533947951,
+          0.10588475347979123
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "wrist_pose_cad_m": [
+        [
+          -0.9999999999997445,
+          -7.148071634835947e-07,
+          -5.042614780646007e-10,
+          -0.3013217301522513
+        ],
+        [
+          7.113675729461989e-07,
+          -0.9952567148045874,
+          0.09728346023797661,
+          0.21074428775099502
+        ],
+        [
+          -7.004078388863987e-08,
+          0.09728346023795138,
+          0.9952567148048418,
+          0.1058790203291361
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "alignment": {
+        "method": "axis-aligned housing bounding-box and robust surface matching",
+        "status": "geometric estimate, NOT manufacturer calibration",
+        "cad_base_region": 3,
+        "cad_composite_base_regions": [],
+        "urdf_base_to_cad_arm_m": [
+          [
+            0.0,
+            -1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            -0.004000000422820442
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "surface_error_median_m": 1.1048410418479796e-06,
+        "surface_error_p95_m": 0.005600001662969589,
+        "geometry_identical": false
+      },
+      "ik": {
+        "position_error_m": 4.337928002805474e-05,
+        "normal_angle_error_rad": 0.00047540397095984676,
+        "flange_roll": "NOT inferred; joint6 initial value is 0 and CAD attachments retain their relative rotation",
+        "target_frame_assumption": "CAD flange origin and normal used as geometric wrist target; manufacturer NOT verified"
+      },
+      "wrist_frame_identification": {
+        "method": "separately named CAD flange definition frame"
+      },
+      "locked_gripper_source": "夹爪简化装配",
+      "base_pose_robot_m": [
+        [
+          1.0,
+          -6.982962677686267e-15,
+          0.0,
+          1.0824674490095276e-15
+        ],
+        [
+          6.982962677686267e-15,
+          1.0,
+          0.0,
+          -0.2999999999999998
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "joint_positions": {
+    "left_arm_joint_1": -7.079731233042742e-06,
+    "left_arm_joint_2": 0.015949226674807936,
+    "left_arm_joint_3": -8.951592753298364e-10,
+    "left_arm_joint_4": -0.026294792850970878,
+    "left_arm_joint_5": -7.012671835527437e-06,
+    "left_arm_joint_6": 0.0,
+    "right_arm_joint_1": -7.0796979811184384e-06,
+    "right_arm_joint_2": 0.015949226629983247,
+    "right_arm_joint_3": -8.952074890318703e-10,
+    "right_arm_joint_4": -0.026294792802984492,
+    "right_arm_joint_5": -7.0126250695863134e-06,
+    "right_arm_joint_6": 0.0
+  },
+  "grippers": "locked CAD meshes; no inferred finger joints",
+  "camera_geometry": {
+    "camera_type": "d435",
+    "physical_regions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "fov_regions_excluded": [
+      6
+    ],
+    "physical_bounds_m": [
+      [
+        -0.044999994337558746,
+        0.04500030353665352
+      ],
+      [
+        -0.012510889209806919,
+        0.012500563636422157
+      ],
+      [
+        -0.02500000037252903,
+        0.0
+      ]
+    ],
+    "physical_triangles": 16835,
+    "original_triangles": 16841
+  },
+  "camera_body_mesh": "meshes/open_piper/open_piper_x600_d435/shape_012_intelrealsense_d435_body.stl",
+  "camera_frames": "physical enclosure bounding-box centers; body axes aligned to base at nominal pose; NOT optical frames or calibration",
+  "wrist_attachment_assumption": [
+    {
+      "component": "right_wrist_camera_link",
+      "parent": "right_arm_link_6",
+      "physical_center_distance_m": 0.08818213247019835,
+      "source_component": "cad_16_intelrealsense_d435"
+    },
+    {
+      "component": "left_wrist_camera_link",
+      "parent": "left_arm_link_6",
+      "physical_center_distance_m": 0.08835764966155396,
+      "source_component": "cad_17_intelrealsense_d435"
+    },
+    {
+      "component": "right_arm_link_6",
+      "parent": "right_arm_link_6",
+      "physical_center_distance_m": 0.059725818893671546,
+      "source_component": "cad_02_m_d088_180006_a"
+    },
+    {
+      "component": "left_arm_link_6",
+      "parent": "left_arm_link_6",
+      "physical_center_distance_m": 0.05995471609768367,
+      "source_component": "cad_03_m_d088_180006_a"
+    }
+  ],
+  "new_fixed_parts_inertias": "not provided; original arm inertias retained without revalidation",
+  "legacy_joint_positions": {
+    "right_joint1": -7.079731233042742e-06,
+    "right_joint2": 0.015949226674807936,
+    "right_joint3": -8.951592753298364e-10,
+    "right_joint4": -0.026294792850970878,
+    "right_joint5": -7.012671835527437e-06,
+    "right_joint6": 0.0,
+    "left_joint1": -7.0796979811184384e-06,
+    "left_joint2": 0.015949226629983247,
+    "left_joint3": -8.952074890318703e-10,
+    "left_joint4": -0.026294792802984492,
+    "left_joint5": -7.0126250695863134e-06,
+    "left_joint6": 0.0
+  },
+  "legacy_cad_to_ros_m": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      6.123233995736766e-17,
+      -1.0,
+      0.0
+    ],
+    [
+      -0.0,
+      1.0,
+      6.123233995736766e-17,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "frame_schema_version": 2,
+  "cad_to_base_m": [
+    [
+      0.0,
+      0.0,
+      1.0,
+      -0.008000000000001034
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0013212864584686845
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.007380302943605595
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

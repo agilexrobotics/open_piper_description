@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-02",
+  "frame_schema_version": 2,
+  "check": "Before/after mesh instance pose comparison under proper global rigid transform; no mesh omitted, no extra visual",
+  "cases": [
+    {
+      "model": "open_piper600_d435",
+      "mode": "static",
+      "visuals_checked": 13,
+      "maximum_transform_element_error": 9.793177720293495e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper600_d435",
+      "mode": "reference",
+      "visuals_checked": 13,
+      "maximum_transform_element_error": 9.999939595063753e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper600_d435",
+      "mode": "articulated",
+      "visuals_checked": 25,
+      "maximum_transform_element_error": 9.793177720293495e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper600_dabai",
+      "mode": "static",
+      "visuals_checked": 13,
+      "maximum_transform_element_error": 9.793177720293495e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper600_dabai",
+      "mode": "reference",
+      "visuals_checked": 13,
+      "maximum_transform_element_error": 9.999939595063753e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper600_dabai",
+      "mode": "articulated",
+      "visuals_checked": 25,
+      "maximum_transform_element_error": 9.793177720293495e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper612_d435",
+      "mode": "static",
+      "visuals_checked": 13,
+      "maximum_transform_element_error": 9.793177720293495e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper612_d435",
+      "mode": "reference",
+      "visuals_checked": 13,
+      "maximum_transform_element_error": 9.999939595063753e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper612_d435",
+      "mode": "articulated",
+      "visuals_checked": 25,
+      "maximum_transform_element_error": 9.793177720293495e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper612_dabai",
+      "mode": "static",
+      "visuals_checked": 13,
+      "maximum_transform_element_error": 9.793177720293495e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper612_dabai",
+      "mode": "reference",
+      "visuals_checked": 13,
+      "maximum_transform_element_error": 9.999939595063753e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper612_dabai",
+      "mode": "articulated",
+      "visuals_checked": 25,
+      "maximum_transform_element_error": 9.793177720293495e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper_x600_d435",
+      "mode": "static",
+      "visuals_checked": 15,
+      "maximum_transform_element_error": 9.793177720293495e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper_x600_d435",
+      "mode": "reference",
+      "visuals_checked": 15,
+      "maximum_transform_element_error": 9.999939595063753e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper_x600_d435",
+      "mode": "articulated",
+      "visuals_checked": 27,
+      "maximum_transform_element_error": 9.793177720293495e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper_x600_dabai",
+      "mode": "static",
+      "visuals_checked": 15,
+      "maximum_transform_element_error": 9.793177720293495e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper_x600_dabai",
+      "mode": "reference",
+      "visuals_checked": 15,
+      "maximum_transform_element_error": 9.999939595063753e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper_x600_dabai",
+      "mode": "articulated",
+      "visuals_checked": 27,
+      "maximum_transform_element_error": 9.793177720293495e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper_x612_d435",
+      "mode": "static",
+      "visuals_checked": 15,
+      "maximum_transform_element_error": 9.793177720293495e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper_x612_d435",
+      "mode": "reference",
+      "visuals_checked": 15,
+      "maximum_transform_element_error": 9.999939595063753e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper_x612_d435",
+      "mode": "articulated",
+      "visuals_checked": 27,
+      "maximum_transform_element_error": 9.793177720293495e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper_x612_dabai",
+      "mode": "static",
+      "visuals_checked": 15,
+      "maximum_transform_element_error": 9.793177720293495e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper_x612_dabai",
+      "mode": "reference",
+      "visuals_checked": 15,
+      "maximum_transform_element_error": 9.999939595063753e-12,
+      "status": "passed"
+    },
+    {
+      "model": "open_piper_x612_dabai",
+      "mode": "articulated",
+      "visuals_checked": 27,
+      "maximum_transform_element_error": 9.793177720293495e-12,
+      "status": "passed"
+    }
+  ],
+  "prior_artifact_sha256": {
+    "open_piper_x612_dabai_static.urdf": "b70d5409b915821743b79c318451684da7eb9452280d45636e676583406b0334",
+    "open_piper600_d435_static.urdf": "8f362034be5e9313bb9cc265584a414f5af24e5a2d0b0cf00c93f6eb77ec9b5a",
+    "open_piper600_dabai_static.urdf": "9ede708fc47ac380d3f20346393521995faa30e92eb69f73d0a6ae8987b03c9c",
+    "open_piper612_d435_articulated.urdf": "d49903097269306ab30f26ff680ebbeac8876daac12336f6265bd28f6454e83c",
+    "open_piper_x600_dabai_articulated.urdf": "bf4c24d8765a4341c50b69831727a8dc4519baa42f8cb0fe10db767039590eca",
+    "open_piper600_d435_articulated.urdf": "8d5879f07869644a880b69e3a8cd5413a7c1a5aeaac511775950be6ce45f34ab",
+    "open_piper612_d435_static.urdf": "27fff9751d26a345e98844d6d6be9f6d59b9554027a7345d88565ebe9e890abe",
+    "open_piper_x600_d435_static.urdf": "a266c629d7aac22fcd567e1fd29418d5fda708d688df2bad16d205d967fae1ba",
+    "open_piper612_dabai_articulated.urdf": "530b6e47bbecaf73c25349558302c6ec1ccc08bbb8535b8f47d19c95a003d03c",
+    "open_piper_x600_dabai_reference.urdf": "4b17e73202afc94b9640a5e5afb0fed10e2fa877ba7abef96c270cc968687d43",
+    "open_piper_x612_dabai_reference.urdf": "74f5da8e23409b234166252bbec9e7cb477e83c7100f9fbf251dd4ba8314a8f2",
+    "open_piper600_dabai_articulated.urdf": "27046074b7f81f0194dbfb8e89e9b617ebbf6538777eefcec531d4e7c9ef87b9",
+    "open_piper600_d435_reference.urdf": "825ca0741ca66e69e215dc47f30d5dfa69b5f7230ae4e52004717dae99336e8d",
+    "open_piper600_dabai_reference.urdf": "bce28568b272ae023cf3d1eedd460be604ff6168a6f8f0518daddf438a9b075f",
+    "open_piper_x612_dabai_articulated.urdf": "4cfc859cd91408a9922a43c5bd8d684d9ac8e6644aacc4aff30c6b831c029360",
+    "open_piper_x600_d435_reference.urdf": "db7bf332e4ca72689e51345f0772b54654ad3316aa357ebecda58f21ecf3ca7e",
+    "open_piper612_d435_reference.urdf": "bb339e9275a7d6701aa4d08d499bd7015afd27ffaf48e1022e7b013c7fb5a806",
+    "open_piper_x600_dabai_static.urdf": "2d35a4278fc35743aa91957961175f8a83b259869b4e90be836e8b6c261dd469",
+    "open_piper_x600_d435_articulated.urdf": "7cabb169cbed9431cecfd3d54facc0c1c297e009c01a98739bf92fa893cf32e1",
+    "open_piper_x612_d435_reference.urdf": "f8a5270001decc30477b24c39e60ec8b56c564334e143c3a838a72fd0277ca93",
+    "open_piper_x612_d435_static.urdf": "63970e5538c7f227dc819f341cb51d220114c9e3ba20ada7b4d73a665ce69d57",
+    "open_piper612_dabai_reference.urdf": "14d8c05453995a6bf26c7e9e3248c3a9cb7c5378db2201f4bdeefffe091337d7",
+    "open_piper_x612_d435_articulated.urdf": "7ba39d42e57513e65f547fe35b131efe8592749e8e553e00e58a4a46328ffdbc",
+    "open_piper612_dabai_static.urdf": "9d5211dc3eba95f6a5c495084dd9a1334ebbea506a034769ca11060c346f0ee1"
+  }
+}

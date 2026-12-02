@@ -1,0 +1,19 @@
+[INFO] [launch]: All log files can be found below /home/shvei/.ros/log/2026-12-02-10-29-05-109952-shvei-Bellator-N176B-219706
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Open Piper: raw / open_piper612_dabai
+[INFO] [launch.user]: Raw CAD field-of-view geometry is preserved; semantic base_link axes are used.
+[INFO] [robot_state_publisher-1]: process started with pid [219707]
+[robot_state_publisher-1] [INFO] [1796178545.203943387] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-1] [INFO] [1796178545.204016161] [robot_state_publisher]: got segment left_arm_base_link
+[robot_state_publisher-1] [INFO] [1796178545.204023099] [robot_state_publisher]: got segment left_gripper_link
+[robot_state_publisher-1] [INFO] [1796178545.204027178] [robot_state_publisher]: got segment left_wrist_camera_link
+[robot_state_publisher-1] [INFO] [1796178545.204031130] [robot_state_publisher]: got segment mast_camera_link
+[robot_state_publisher-1] [INFO] [1796178545.204034752] [robot_state_publisher]: got segment mast_link
+[robot_state_publisher-1] [INFO] [1796178545.204038353] [robot_state_publisher]: got segment right_arm_base_link
+[robot_state_publisher-1] [INFO] [1796178545.204041980] [robot_state_publisher]: got segment right_gripper_link
+[robot_state_publisher-1] [INFO] [1796178545.204045708] [robot_state_publisher]: got segment right_wrist_camera_link
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[robot_state_publisher-1] [INFO] [1796178545.281013346] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-1] [INFO] [1796178545.282808999] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 219707]

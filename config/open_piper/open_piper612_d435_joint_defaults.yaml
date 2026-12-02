@@ -1,0 +1,15 @@
+/**:
+  ros__parameters:
+    zeros:
+      left_arm_joint_1: -0.121679098543
+      left_arm_joint_2: 0.152102328199
+      left_arm_joint_3: -2.04849111261e-27
+      left_arm_joint_4: -1.01609374666
+      left_arm_joint_5: -0.15573857071
+      left_arm_joint_6: 0
+      right_arm_joint_1: -0.121679100147
+      right_arm_joint_2: 0.152102327458
+      right_arm_joint_3: -2.44092572813e-21
+      right_arm_joint_4: -1.01609375831
+      right_arm_joint_5: -0.155738571616
+      right_arm_joint_6: 0

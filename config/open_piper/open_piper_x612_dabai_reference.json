@@ -1,0 +1,64 @@
+{
+  "model": "open_piper_x612_dabai",
+  "frame_schema_version": 2,
+  "status": "all-fixed semantic physical geometry reference",
+  "source_sha256": "4a05feac3154ed29402d924a6f75b24ac01f390857fa502a4058107a67617552",
+  "camera_type": "dabai",
+  "camera_geometry": {
+    "camera_type": "dabai",
+    "physical_regions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "fov_regions_excluded": [],
+    "physical_bounds_m": [
+      [
+        -0.03488261252641678,
+        0.045580897480249405
+      ],
+      [
+        1.0010490417480469,
+        1.024905800819397
+      ],
+      [
+        0.10802215337753296,
+        0.13002215325832367
+      ]
+    ],
+    "physical_triangles": 10625,
+    "original_triangles": 10625
+  },
+  "camera_body_mesh": "meshes/open_piper/open_piper_x612_dabai/shape_006_component_body.stl",
+  "cad_to_base_m": [
+    [
+      0.0,
+      0.0,
+      1.0,
+      -0.007999999999999868
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0013212864584687123
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.007380302943605595
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

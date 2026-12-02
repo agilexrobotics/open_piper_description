@@ -1,0 +1,5 @@
+# Optional, isolated STEP conversion / geometric QA environment (Python 3.10).
+# These are the versions used to generate the generated Open Piper configurations.
+cadquery-ocp==7.9.3.1.1
+numpy==2.2.6
+scipy==1.15.3

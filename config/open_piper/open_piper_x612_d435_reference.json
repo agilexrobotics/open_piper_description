@@ -1,0 +1,64 @@
+{
+  "model": "open_piper_x612_d435",
+  "frame_schema_version": 2,
+  "status": "all-fixed semantic physical geometry reference",
+  "source_sha256": "729790de675f0a8ec3154e377988033b38c5f0a2d279472e6e2cb883cf3e35a3",
+  "camera_type": "d435",
+  "camera_geometry": {
+    "camera_type": "d435",
+    "physical_regions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "fov_regions_excluded": [
+      6
+    ],
+    "physical_bounds_m": [
+      [
+        -0.044999994337558746,
+        0.04500030353665352
+      ],
+      [
+        -0.012510889209806919,
+        0.012500563636422157
+      ],
+      [
+        -0.02500000037252903,
+        0.0
+      ]
+    ],
+    "physical_triangles": 16835,
+    "original_triangles": 16841
+  },
+  "camera_body_mesh": "meshes/open_piper/open_piper_x612_d435/shape_011_intelrealsense_d435_body.stl",
+  "cad_to_base_m": [
+    [
+      0.0,
+      0.0,
+      1.0,
+      -0.007999999999999868
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0013212864584687123
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.007380302943605595
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

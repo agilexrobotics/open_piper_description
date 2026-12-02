@@ -1,0 +1,26 @@
+Reading Open Piper600-D435.STEP; removed 62326126 NUL prefix bytes
+  cad_01_open_piper600_d435: Open Piper600-D435 [assembly]
+  cad_02_jxb: JXB机械臂外发
+    208,218 triangles -> shape_002_jxb.stl
+  cad_03_jxb: JXB机械臂外发
+  cad_04_m_d088_180006_a: M-D088-180006-A
+    2,994 triangles -> shape_003_m_d088_180006_a.stl
+  cad_05_m_d088_180006_a: M-D088-180006-A
+  cad_06_component: 型材_默认<按加工>
+    1,120 triangles -> shape_004_component.stl
+  cad_07_m_d088_180003_a: M-D088-180003-A
+    784 triangles -> shape_005_m_d088_180003_a.stl
+  cad_08_m_d088_180005_a: M-D088-180005-A
+    864 triangles -> shape_006_m_d088_180005_a.stl
+  cad_09_intelrealsense_d435: IntelRealsense_D435
+    18,283 triangles -> shape_007_intelrealsense_d435.stl
+  cad_10_intelrealsense_d435: IntelRealsense_D435
+  cad_11_intelrealsense_d435: IntelRealsense_D435
+  cad_12_n_20260804_1: 夹爪对外-20260804 (1)
+    39,057 triangles -> shape_008_n_20260804_1.stl
+  cad_13_n_20260804_1: 夹爪对外-20260804 (1)
+  cad_14_m_d088_180007_b: M-D088-180007-B
+    1,548 triangles -> shape_009_m_d088_180007_b.stl
+Wrote /tmp/open_piper_standalone_copy_ctbivo3i/src/open_piper_description/urdf/open_piper/open_piper600_d435_static.urdf
+Wrote /tmp/open_piper_standalone_copy_ctbivo3i/src/open_piper_description/config/open_piper/open_piper600_d435_assembly.json
+14 instances, 8 shared STL assets; source/export bounds error 0.00259834 m

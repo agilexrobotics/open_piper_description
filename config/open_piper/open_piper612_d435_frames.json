@@ -1,0 +1,786 @@
+{
+  "frame_schema_version": 2,
+  "model": "open_piper612_d435",
+  "source_sha256": "8405da44008aa2e895f94b1b7011d74289aa33883d6544b6d8846f248d756d62",
+  "root_frame": "base_link",
+  "body_axes": {
+    "x": "front: CAD +Z, mast behind arms",
+    "y": "left: CAD +X",
+    "z": "up: CAD +Y"
+  },
+  "base_origin": "midpoint of the two geometrically registered arm base-frame origins",
+  "base_origin_in_source_cad_m": [
+    -0.0013212864584688233,
+    -0.007380302943605548,
+    0.00799999999999982
+  ],
+  "cad_to_base_m": [
+    [
+      0.0,
+      0.0,
+      1.0,
+      -0.00799999999999982
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0013212864584688233
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.007380302943605548
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_frames": "physical enclosure bounding-box centers; body axes aligned to base at nominal pose; NOT optical frames or calibration",
+  "gripper_frames": "CAD gripper bounding-box centers; body axes aligned to base at nominal pose; locked, NOT TCP",
+  "world_frame": "optional identity placeholder, configurable in launch; NOT measured lab extrinsics",
+  "components": [
+    {
+      "source_link": "cad_01_open_piper612_d435",
+      "source_product": "Open Piper612-D435",
+      "semantic_role": null,
+      "source_pose_cad_m": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "source_link": "cad_02_jxb",
+      "source_product": "JXB机械臂外发",
+      "semantic_role": "right_arm_base_link",
+      "source_pose_cad_m": [
+        [
+          -1.0,
+          0.0,
+          -6.982962677686267e-15,
+          -0.3073212864584688
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.0033803025207851545
+        ],
+        [
+          6.982962677686267e-15,
+          0.0,
+          -1.0,
+          0.007999999999999785
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "source_link": "cad_03_jxb",
+      "source_product": "JXB机械臂外发",
+      "semantic_role": "left_arm_base_link",
+      "source_pose_cad_m": [
+        [
+          -1.0,
+          0.0,
+          -6.982962677686267e-15,
+          0.30467871354153114
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.0033803025207850565
+        ],
+        [
+          6.982962677686267e-15,
+          0.0,
+          -1.0,
+          0.007999999999999856
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "source_link": "cad_04_m_d088_180006_a",
+      "source_product": "M-D088-180006-A",
+      "semantic_role": "right_arm_link_6",
+      "source_pose_cad_m": [
+        [
+          -0.9977982154703366,
+          -0.06460772158833844,
+          -0.014985443449404879,
+          -0.2974044081821526
+        ],
+        [
+          -0.06402857255538584,
+          0.9972857239441877,
+          -0.03635280888236116,
+          0.06705481593726856
+        ],
+        [
+          0.017293440974290093,
+          -0.035313271276979315,
+          -0.9992266558549103,
+          -0.06727300658472037
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "source_link": "cad_05_m_d088_180006_a",
+      "source_product": "M-D088-180006-A",
+      "semantic_role": "left_arm_link_6",
+      "source_pose_cad_m": [
+        [
+          -0.997798215470337,
+          -0.06460772158833394,
+          -0.014985443449404924,
+          0.314594897868356
+        ],
+        [
+          -0.06402857255538136,
+          0.9972857239441878,
+          -0.03635280888236117,
+          0.06705319125722968
+        ],
+        [
+          0.017293440974289982,
+          -0.0353132712769794,
+          -0.9992266558549103,
+          -0.06733750911019143
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "source_link": "cad_06_component",
+      "source_product": "型材_默认<按加工>",
+      "semantic_role": "mast_link",
+      "source_pose_cad_m": [
+        [
+          -3.4914813388431334e-15,
+          0.0,
+          1.0,
+          -0.0013212864584689215
+        ],
+        [
+          1.0,
+          -3.4914813388431334e-15,
+          3.4914813388431334e-15,
+          0.002819697479215061
+        ],
+        [
+          3.4914813388431334e-15,
+          1.0,
+          1.219044193948984e-29,
+          -0.062000000000000194
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "source_link": "cad_07_m_d088_180003_a",
+      "source_product": "M-D088-180003-A",
+      "semantic_role": "base_link",
+      "source_pose_cad_m": [
+        [
+          -1.0,
+          0.0,
+          -6.982962677686267e-15,
+          -0.0013212864584692392
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.014180302520785153
+        ],
+        [
+          6.982962677686267e-15,
+          0.0,
+          -1.0,
+          -0.06250000000000022
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "source_link": "cad_08_m_d088_180005_a",
+      "source_product": "M-D088-180005-A",
+      "semantic_role": "mast_link",
+      "source_pose_cad_m": [
+        [
+          -3.4914813388431334e-15,
+          0.0,
+          1.0,
+          -0.016321286458468812
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.5238469403396382
+        ],
+        [
+          -1.0,
+          0.0,
+          -3.4914813388431334e-15,
+          -0.03351739263890754
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "source_link": "cad_09_n_20260804_1",
+      "source_product": "夹爪对外-20260804 (1)",
+      "semantic_role": "right_gripper_link",
+      "source_pose_cad_m": [
+        [
+          0.06444077873167099,
+          -0.01075445249269001,
+          0.9978635817525552,
+          -0.3046401129515786
+        ],
+        [
+          -0.997622339633274,
+          -0.025178409284290434,
+          0.06415383987374024,
+          0.19628334851921062
+        ],
+        [
+          0.024434678248108056,
+          -0.9996251244629136,
+          -0.012351398358736712,
+          0.13237559955160166
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "source_link": "cad_10_n_20260804_1",
+      "source_product": "夹爪对外-20260804 (1)",
+      "semantic_role": "left_gripper_link",
+      "source_pose_cad_m": [
+        [
+          0.06444077873167099,
+          -0.01075445249269001,
+          0.9978635817525552,
+          0.3073591930989308
+        ],
+        [
+          -0.997622339633274,
+          -0.025178409284290434,
+          0.06415383987374024,
+          0.19628172383917178
+        ],
+        [
+          0.024434678248108056,
+          -0.9996251244629136,
+          -0.012351398358736712,
+          0.1323110970261305
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "source_link": "cad_11_intelrealsense_d435",
+      "source_product": "IntelRealsense_D435",
+      "semantic_role": "right_wrist_camera_link",
+      "source_pose_cad_m": [
+        [
+          0.9978635817525477,
+          -0.056876284869018696,
+          0.03214592402583544,
+          -0.3380499836499159
+        ],
+        [
+          0.06415383987385563,
+          0.9460698740366792,
+          -0.3175469701786839,
+          0.27394719154902014
+        ],
+        [
+          -0.012351398358738178,
+          0.31893084149972156,
+          0.9476975051665291,
+          0.10991954772642243
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "source_link": "cad_12_intelrealsense_d435",
+      "source_product": "IntelRealsense_D435",
+      "semantic_role": "left_wrist_camera_link",
+      "source_pose_cad_m": [
+        [
+          0.9978635817525482,
+          -0.05687628486901152,
+          0.032145924025833925,
+          0.2739493224005935
+        ],
+        [
+          0.06415383987384835,
+          0.9460698740366795,
+          -0.31754697017868405,
+          0.27394556686898136
+        ],
+        [
+          -0.012351398358739031,
+          0.3189308414997215,
+          0.9476975051665291,
+          0.1098550452009513
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "source_link": "cad_13_intelrealsense_d435",
+      "source_product": "IntelRealsense_D435",
+      "semantic_role": "mast_camera_link",
+      "source_pose_cad_m": [
+        [
+          1.0,
+          7.876806086383582e-15,
+          2.4775237484621186e-15,
+          -0.0013212864584663045
+        ],
+        [
+          -3.817869154684939e-15,
+          0.7071067811865396,
+          -0.7071067811865556,
+          0.4946907652910793
+        ],
+        [
+          -7.321616840861622e-15,
+          0.7071067811865556,
+          0.7071067811865396,
+          0.011890872965266055
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "source_link": "cad_14_n_612",
+      "source_product": "两臂间距612",
+      "semantic_role": "base_link",
+      "source_pose_cad_m": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.0013212864584687895
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.007180302520785152
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.11999999999999969
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "geometry_mapping": {
+    "raw": [
+      {
+        "source_link": "cad_02_jxb",
+        "target_link": "right_arm_base_link",
+        "visual_name": "right_arm_base_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_002_jxb.stl"
+      },
+      {
+        "source_link": "cad_03_jxb",
+        "target_link": "left_arm_base_link",
+        "visual_name": "left_arm_base_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_002_jxb.stl"
+      },
+      {
+        "source_link": "cad_04_m_d088_180006_a",
+        "target_link": "right_arm_base_link",
+        "visual_name": "right_arm_base_link_visual_1",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_003_m_d088_180006_a.stl"
+      },
+      {
+        "source_link": "cad_05_m_d088_180006_a",
+        "target_link": "left_arm_base_link",
+        "visual_name": "left_arm_base_link_visual_1",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_003_m_d088_180006_a.stl"
+      },
+      {
+        "source_link": "cad_06_component",
+        "target_link": "mast_link",
+        "visual_name": "mast_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_004_component.stl"
+      },
+      {
+        "source_link": "cad_07_m_d088_180003_a",
+        "target_link": "base_link",
+        "visual_name": "base_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_005_m_d088_180003_a.stl"
+      },
+      {
+        "source_link": "cad_08_m_d088_180005_a",
+        "target_link": "mast_link",
+        "visual_name": "mast_link_visual_1",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_006_m_d088_180005_a.stl"
+      },
+      {
+        "source_link": "cad_09_n_20260804_1",
+        "target_link": "right_gripper_link",
+        "visual_name": "right_gripper_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_007_n_20260804_1.stl"
+      },
+      {
+        "source_link": "cad_10_n_20260804_1",
+        "target_link": "left_gripper_link",
+        "visual_name": "left_gripper_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_007_n_20260804_1.stl"
+      },
+      {
+        "source_link": "cad_11_intelrealsense_d435",
+        "target_link": "right_wrist_camera_link",
+        "visual_name": "right_wrist_camera_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_008_intelrealsense_d435.stl"
+      },
+      {
+        "source_link": "cad_12_intelrealsense_d435",
+        "target_link": "left_wrist_camera_link",
+        "visual_name": "left_wrist_camera_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_008_intelrealsense_d435.stl"
+      },
+      {
+        "source_link": "cad_13_intelrealsense_d435",
+        "target_link": "mast_camera_link",
+        "visual_name": "mast_camera_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_008_intelrealsense_d435.stl"
+      },
+      {
+        "source_link": "cad_14_n_612",
+        "target_link": "base_link",
+        "visual_name": "base_link_visual_1",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_009_n_612.stl"
+      }
+    ],
+    "reference": [
+      {
+        "source_link": "cad_02_jxb",
+        "target_link": "right_arm_base_link",
+        "visual_name": "right_arm_base_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_002_jxb.stl"
+      },
+      {
+        "source_link": "cad_03_jxb",
+        "target_link": "left_arm_base_link",
+        "visual_name": "left_arm_base_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_002_jxb.stl"
+      },
+      {
+        "source_link": "cad_04_m_d088_180006_a",
+        "target_link": "right_arm_base_link",
+        "visual_name": "right_arm_base_link_visual_1",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_003_m_d088_180006_a.stl"
+      },
+      {
+        "source_link": "cad_05_m_d088_180006_a",
+        "target_link": "left_arm_base_link",
+        "visual_name": "left_arm_base_link_visual_1",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_003_m_d088_180006_a.stl"
+      },
+      {
+        "source_link": "cad_06_component",
+        "target_link": "mast_link",
+        "visual_name": "mast_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_004_component.stl"
+      },
+      {
+        "source_link": "cad_07_m_d088_180003_a",
+        "target_link": "base_link",
+        "visual_name": "base_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_005_m_d088_180003_a.stl"
+      },
+      {
+        "source_link": "cad_08_m_d088_180005_a",
+        "target_link": "mast_link",
+        "visual_name": "mast_link_visual_1",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_006_m_d088_180005_a.stl"
+      },
+      {
+        "source_link": "cad_09_n_20260804_1",
+        "target_link": "right_gripper_link",
+        "visual_name": "right_gripper_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_007_n_20260804_1.stl"
+      },
+      {
+        "source_link": "cad_10_n_20260804_1",
+        "target_link": "left_gripper_link",
+        "visual_name": "left_gripper_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_007_n_20260804_1.stl"
+      },
+      {
+        "source_link": "cad_11_intelrealsense_d435",
+        "target_link": "right_wrist_camera_link",
+        "visual_name": "right_wrist_camera_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_008_intelrealsense_d435_body.stl"
+      },
+      {
+        "source_link": "cad_12_intelrealsense_d435",
+        "target_link": "left_wrist_camera_link",
+        "visual_name": "left_wrist_camera_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_008_intelrealsense_d435_body.stl"
+      },
+      {
+        "source_link": "cad_13_intelrealsense_d435",
+        "target_link": "mast_camera_link",
+        "visual_name": "mast_camera_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_008_intelrealsense_d435_body.stl"
+      },
+      {
+        "source_link": "cad_14_n_612",
+        "target_link": "base_link",
+        "visual_name": "base_link_visual_1",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_009_n_612.stl"
+      }
+    ],
+    "articulated": [
+      {
+        "source_link": "cad_04_m_d088_180006_a",
+        "target_link": "right_arm_link_6",
+        "visual_name": "right_arm_link_6_visual_1",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_003_m_d088_180006_a.stl"
+      },
+      {
+        "source_link": "cad_05_m_d088_180006_a",
+        "target_link": "left_arm_link_6",
+        "visual_name": "left_arm_link_6_visual_1",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_003_m_d088_180006_a.stl"
+      },
+      {
+        "source_link": "cad_06_component",
+        "target_link": "mast_link",
+        "visual_name": "mast_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_004_component.stl"
+      },
+      {
+        "source_link": "cad_07_m_d088_180003_a",
+        "target_link": "base_link",
+        "visual_name": "base_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_005_m_d088_180003_a.stl"
+      },
+      {
+        "source_link": "cad_08_m_d088_180005_a",
+        "target_link": "mast_link",
+        "visual_name": "mast_link_visual_1",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_006_m_d088_180005_a.stl"
+      },
+      {
+        "source_link": "cad_11_intelrealsense_d435",
+        "target_link": "right_wrist_camera_link",
+        "visual_name": "right_wrist_camera_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_008_intelrealsense_d435_body.stl"
+      },
+      {
+        "source_link": "cad_12_intelrealsense_d435",
+        "target_link": "left_wrist_camera_link",
+        "visual_name": "left_wrist_camera_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_008_intelrealsense_d435_body.stl"
+      },
+      {
+        "source_link": "cad_13_intelrealsense_d435",
+        "target_link": "mast_camera_link",
+        "visual_name": "mast_camera_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_008_intelrealsense_d435_body.stl"
+      },
+      {
+        "source_link": "cad_14_n_612",
+        "target_link": "base_link",
+        "visual_name": "base_link_visual_1",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_009_n_612.stl"
+      },
+      {
+        "source_link": "left_cad_gripper",
+        "target_link": "left_gripper_link",
+        "visual_name": "left_gripper_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_007_n_20260804_1.stl"
+      },
+      {
+        "source_link": "right_cad_gripper",
+        "target_link": "right_gripper_link",
+        "visual_name": "right_gripper_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_007_n_20260804_1.stl"
+      }
+    ]
+  },
+  "legacy_link_mapping": {
+    "world": "base_link",
+    "cad_frame": "base_link",
+    "right_base_link": "left_arm_base_link",
+    "right_link1": "left_arm_link_1",
+    "right_link2": "left_arm_link_2",
+    "right_link3": "left_arm_link_3",
+    "right_link4": "left_arm_link_4",
+    "right_link5": "left_arm_link_5",
+    "right_link6": "left_arm_link_6",
+    "left_base_link": "right_arm_base_link",
+    "left_link1": "right_arm_link_1",
+    "left_link2": "right_arm_link_2",
+    "left_link3": "right_arm_link_3",
+    "left_link4": "right_arm_link_4",
+    "left_link5": "right_arm_link_5",
+    "left_link6": "right_arm_link_6",
+    "cad_04_m_d088_180006_a": "right_arm_link_6",
+    "cad_05_m_d088_180006_a": "left_arm_link_6",
+    "cad_06_component": "mast_link",
+    "cad_07_m_d088_180003_a": "base_link",
+    "cad_08_m_d088_180005_a": "mast_link",
+    "cad_11_intelrealsense_d435": "right_wrist_camera_link",
+    "cad_12_intelrealsense_d435": "left_wrist_camera_link",
+    "cad_13_intelrealsense_d435": "mast_camera_link",
+    "cad_14_n_612": "base_link",
+    "right_cad_gripper": "left_gripper_link",
+    "left_cad_gripper": "right_gripper_link"
+  },
+  "legacy_joint_mapping": {
+    "right_joint1": "left_arm_joint_1",
+    "right_joint2": "left_arm_joint_2",
+    "right_joint3": "left_arm_joint_3",
+    "right_joint4": "left_arm_joint_4",
+    "right_joint5": "left_arm_joint_5",
+    "right_joint6": "left_arm_joint_6",
+    "left_joint1": "right_arm_joint_1",
+    "left_joint2": "right_arm_joint_2",
+    "left_joint3": "right_arm_joint_3",
+    "left_joint4": "right_arm_joint_4",
+    "left_joint5": "right_arm_joint_5",
+    "left_joint6": "right_arm_joint_6"
+  },
+  "side_migration": {
+    "previous_left": "right",
+    "previous_right": "left",
+    "reason": "previous CAD-X ascending labels replaced by proper X-front/Y-left/Z-up body convention"
+  },
+  "previous_world_to_base_m": [
+    [
+      0.0,
+      -1.0,
+      6.123233995736766e-17,
+      -0.00799999999999982
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0013212864584688233
+    ],
+    [
+      0.0,
+      6.123233995736766e-17,
+      1.0,
+      0.007380302943605548
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

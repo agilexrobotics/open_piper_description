@@ -1,0 +1,18 @@
+[INFO] [launch]: All log files can be found below /home/shvei/.ros/log/2026-12-02-10-29-04-533192-shvei-Bellator-N176B-219682
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Open Piper: reference / open_piper612_dabai
+[INFO] [robot_state_publisher-1]: process started with pid [219684]
+[robot_state_publisher-1] [INFO] [1796178544.629006169] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-1] [INFO] [1796178544.629093335] [robot_state_publisher]: got segment left_arm_base_link
+[robot_state_publisher-1] [INFO] [1796178544.629104380] [robot_state_publisher]: got segment left_gripper_link
+[robot_state_publisher-1] [INFO] [1796178544.629110894] [robot_state_publisher]: got segment left_wrist_camera_link
+[robot_state_publisher-1] [INFO] [1796178544.629117202] [robot_state_publisher]: got segment mast_camera_link
+[robot_state_publisher-1] [INFO] [1796178544.629122883] [robot_state_publisher]: got segment mast_link
+[robot_state_publisher-1] [INFO] [1796178544.629128632] [robot_state_publisher]: got segment right_arm_base_link
+[robot_state_publisher-1] [INFO] [1796178544.629135042] [robot_state_publisher]: got segment right_gripper_link
+[robot_state_publisher-1] [INFO] [1796178544.629140531] [robot_state_publisher]: got segment right_wrist_camera_link
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[robot_state_publisher-1] [INFO] [1796178544.705177457] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-1] [INFO] [1796178544.706666335] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 219684]

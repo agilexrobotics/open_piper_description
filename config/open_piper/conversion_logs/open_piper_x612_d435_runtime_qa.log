@@ -1,0 +1,52 @@
+[INFO] [launch]: All log files can be found below /home/shvei/.ros/log/2026-12-01-18-11-33-287087-shvei-Bellator-N176B-158400
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Open Piper: articulated / open_piper_x612_d435
+[INFO] [launch.user]: VISUALIZATION PROTOTYPE: grippers locked; mounting and wrist attachment assumptions are NOT hardware calibration or validated dynamics.
+[INFO] [robot_state_publisher-1]: process started with pid [158402]
+[INFO] [joint_state_publisher-2]: process started with pid [158404]
+[robot_state_publisher-1] [INFO] [1796119893.419867305] [robot_state_publisher]: got segment cad_01_open_piper_x612_d435
+[robot_state_publisher-1] [INFO] [1796119893.419960614] [robot_state_publisher]: got segment cad_02_m_d088_180006_a
+[robot_state_publisher-1] [INFO] [1796119893.419967775] [robot_state_publisher]: got segment cad_03_m_d088_180006_a
+[robot_state_publisher-1] [INFO] [1796119893.419971966] [robot_state_publisher]: got segment cad_04_component
+[robot_state_publisher-1] [INFO] [1796119893.419975832] [robot_state_publisher]: got segment cad_05_m_d088_180003_a
+[robot_state_publisher-1] [INFO] [1796119893.419979516] [robot_state_publisher]: got segment cad_06_m_d088_180005_a
+[robot_state_publisher-1] [INFO] [1796119893.419983099] [robot_state_publisher]: got segment cad_15_intelrealsense_d435
+[robot_state_publisher-1] [INFO] [1796119893.419986687] [robot_state_publisher]: got segment cad_16_intelrealsense_d435
+[robot_state_publisher-1] [INFO] [1796119893.419990336] [robot_state_publisher]: got segment cad_17_intelrealsense_d435
+[robot_state_publisher-1] [INFO] [1796119893.419993898] [robot_state_publisher]: got segment cad_18_n_612
+[robot_state_publisher-1] [INFO] [1796119893.419997662] [robot_state_publisher]: got segment cad_frame
+[robot_state_publisher-1] [INFO] [1796119893.420001264] [robot_state_publisher]: got segment left_base_link
+[robot_state_publisher-1] [INFO] [1796119893.420004838] [robot_state_publisher]: got segment left_cad_flange
+[robot_state_publisher-1] [INFO] [1796119893.420008274] [robot_state_publisher]: got segment left_cad_gripper
+[robot_state_publisher-1] [INFO] [1796119893.420011815] [robot_state_publisher]: got segment left_link1
+[robot_state_publisher-1] [INFO] [1796119893.420015491] [robot_state_publisher]: got segment left_link2
+[robot_state_publisher-1] [INFO] [1796119893.420018885] [robot_state_publisher]: got segment left_link3
+[robot_state_publisher-1] [INFO] [1796119893.420022288] [robot_state_publisher]: got segment left_link4
+[robot_state_publisher-1] [INFO] [1796119893.420025714] [robot_state_publisher]: got segment left_link5
+[robot_state_publisher-1] [INFO] [1796119893.420029171] [robot_state_publisher]: got segment left_link6
+[robot_state_publisher-1] [INFO] [1796119893.420032605] [robot_state_publisher]: got segment right_base_link
+[robot_state_publisher-1] [INFO] [1796119893.420036146] [robot_state_publisher]: got segment right_cad_flange
+[robot_state_publisher-1] [INFO] [1796119893.420039768] [robot_state_publisher]: got segment right_cad_gripper
+[robot_state_publisher-1] [INFO] [1796119893.420043473] [robot_state_publisher]: got segment right_link1
+[robot_state_publisher-1] [INFO] [1796119893.420047103] [robot_state_publisher]: got segment right_link2
+[robot_state_publisher-1] [INFO] [1796119893.420050702] [robot_state_publisher]: got segment right_link3
+[robot_state_publisher-1] [INFO] [1796119893.420054105] [robot_state_publisher]: got segment right_link4
+[robot_state_publisher-1] [INFO] [1796119893.420057719] [robot_state_publisher]: got segment right_link5
+[robot_state_publisher-1] [INFO] [1796119893.420061077] [robot_state_publisher]: got segment right_link6
+[robot_state_publisher-1] [INFO] [1796119893.420064432] [robot_state_publisher]: got segment world
+[joint_state_publisher-2] [INFO] [1796119893.706135725] [joint_state_publisher]: Waiting for robot_description to be published on the robot_description topic...
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [joint_state_publisher-2]: sending signal 'SIGINT' to process[joint_state_publisher-2]
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[robot_state_publisher-1] [INFO] [1796119893.812305631] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-1] [INFO] [1796119893.815134067] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[joint_state_publisher-2] Traceback (most recent call last):
+[joint_state_publisher-2]   File "/opt/ros/humble/lib/joint_state_publisher/joint_state_publisher", line 33, in <module>
+[joint_state_publisher-2]     sys.exit(load_entry_point('joint-state-publisher==2.4.0', 'console_scripts', 'joint_state_publisher')())
+[joint_state_publisher-2]   File "/opt/ros/humble/lib/python3.10/site-packages/joint_state_publisher/joint_state_publisher.py", line 470, in main
+[joint_state_publisher-2]     jsp.destroy_node()
+[joint_state_publisher-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1696, in destroy_node
+[joint_state_publisher-2]     self.__node.destroy_when_not_in_use()
+[joint_state_publisher-2] KeyboardInterrupt
+[ERROR] [joint_state_publisher-2]: process has died [pid 158404, exit code -2, cmd '/opt/ros/humble/lib/joint_state_publisher/joint_state_publisher --ros-args --params-file /home/shvei/agx_arm_sim/install/agx_arm_description/share/agx_arm_description/config/open_piper/open_piper_x612_d435_joint_defaults.yaml'].
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 158402]

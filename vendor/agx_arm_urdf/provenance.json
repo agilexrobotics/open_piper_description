@@ -1,0 +1,128 @@
+{
+  "repository": "https://github.com/agilexrobotics/agx_arm_urdf",
+  "revision": "1ee5659d02b33b9379fd647a2e5647800d67f0f4",
+  "license": "MIT; see LICENSE",
+  "modifications": "URDF mesh package URIs point to local vendor assets; joint transforms, limits and inertias unchanged; mesh bytes unchanged",
+  "files": {
+    "piper/meshes/link1.stl": {
+      "source_sha256": "9ee6e1d67c0241f42a0dbaf5c676d19230375ed078ee1943bb8c4c37ab303d14",
+      "bundled_sha256": "9ee6e1d67c0241f42a0dbaf5c676d19230375ed078ee1943bb8c4c37ab303d14"
+    },
+    "piper/meshes/dae/link6.dae": {
+      "source_sha256": "92f67e27b573969b4a1806ff3bc427bf9219c8ff78fec80d91ce3f32d69b1b9d",
+      "bundled_sha256": "92f67e27b573969b4a1806ff3bc427bf9219c8ff78fec80d91ce3f32d69b1b9d"
+    },
+    "piper/meshes/link6.stl": {
+      "source_sha256": "88374973bc3bd9e7389b5853cd6e555af9731c30b658b1ee6f85be34a126cb92",
+      "bundled_sha256": "88374973bc3bd9e7389b5853cd6e555af9731c30b658b1ee6f85be34a126cb92"
+    },
+    "piper/meshes/dae/link1.dae": {
+      "source_sha256": "ea11f3382f6b32ec6d2283db4320ba2065ee1d24358f9b236ce71cfd4cd352cd",
+      "bundled_sha256": "ea11f3382f6b32ec6d2283db4320ba2065ee1d24358f9b236ce71cfd4cd352cd"
+    },
+    "piper/meshes/link3.stl": {
+      "source_sha256": "e8ae51f17c0c7f6d67b753922e2cc269f5e8372a65734f859231639a64fe8fad",
+      "bundled_sha256": "e8ae51f17c0c7f6d67b753922e2cc269f5e8372a65734f859231639a64fe8fad"
+    },
+    "piper/meshes/dae/link5.dae": {
+      "source_sha256": "fc7253ad4128731fded02700d5f35b94a30f3c219cd2b75b62b0abbd81bf7bff",
+      "bundled_sha256": "fc7253ad4128731fded02700d5f35b94a30f3c219cd2b75b62b0abbd81bf7bff"
+    },
+    "piper/meshes/dae/link2.dae": {
+      "source_sha256": "f6a723ff09c605a4bab19c1581b8879461967afe5626a3b7ca0a884e5f11a869",
+      "bundled_sha256": "f6a723ff09c605a4bab19c1581b8879461967afe5626a3b7ca0a884e5f11a869"
+    },
+    "piper/meshes/dae/link3.dae": {
+      "source_sha256": "17cee6f92b741f21e29e4a3a3f600ba8093af3e1f61ae717747e03251a76982c",
+      "bundled_sha256": "17cee6f92b741f21e29e4a3a3f600ba8093af3e1f61ae717747e03251a76982c"
+    },
+    "piper/meshes/link4.stl": {
+      "source_sha256": "efa33022976218f246f736a6133494b5d0e5486e8b50b52900c42f285ae85558",
+      "bundled_sha256": "efa33022976218f246f736a6133494b5d0e5486e8b50b52900c42f285ae85558"
+    },
+    "piper/meshes/link5.stl": {
+      "source_sha256": "a1c69d1c7f6f8c60e2c82331c0f444725200ed4053d3e5ec23aa82cb5db5b29f",
+      "bundled_sha256": "a1c69d1c7f6f8c60e2c82331c0f444725200ed4053d3e5ec23aa82cb5db5b29f"
+    },
+    "piper/meshes/base_link.stl": {
+      "source_sha256": "fd4a3d6d0266205fe3f725f048645be66592c23564db22e08b0807d5569b2c64",
+      "bundled_sha256": "fd4a3d6d0266205fe3f725f048645be66592c23564db22e08b0807d5569b2c64"
+    },
+    "piper/meshes/dae/base_link.dae": {
+      "source_sha256": "99cd5083e485e3eb739d967c57451f11e32e80b9f4f293815ba3b546d99bdc3c",
+      "bundled_sha256": "99cd5083e485e3eb739d967c57451f11e32e80b9f4f293815ba3b546d99bdc3c"
+    },
+    "piper/meshes/dae/link4.dae": {
+      "source_sha256": "2a4d28b04341c22fdc38e9fc576c2386bf6f1e8ef0526d5b2cf179ea9ea650b3",
+      "bundled_sha256": "2a4d28b04341c22fdc38e9fc576c2386bf6f1e8ef0526d5b2cf179ea9ea650b3"
+    },
+    "piper/meshes/link2.stl": {
+      "source_sha256": "0d37675b699b643f2e15348de99aed535fac10dc5f09a79b8e4b0acfaf4e0378",
+      "bundled_sha256": "0d37675b699b643f2e15348de99aed535fac10dc5f09a79b8e4b0acfaf4e0378"
+    },
+    "piper/urdf/piper_description.urdf": {
+      "source_sha256": "25b1c32ec37373b508ed322d32de5d01a58da14b0ad487a132ff8702f3bab8f7",
+      "bundled_sha256": "801df981788b19a8a586939bae6bc27ac3e2ed9dfde55d61619927f96e3e084c"
+    },
+    "piper_x/meshes/dae/link6.dae": {
+      "source_sha256": "7e6076e2574f042f5067dd431e96486249cffbc8ab292fb66cb68848ad5bab9a",
+      "bundled_sha256": "7e6076e2574f042f5067dd431e96486249cffbc8ab292fb66cb68848ad5bab9a"
+    },
+    "piper_x/meshes/link1.stl": {
+      "source_sha256": "60c53c4d5d20c5b663cc4ced2f5e322d2a857baa6e79cef04a33b5f9f7c1e985",
+      "bundled_sha256": "60c53c4d5d20c5b663cc4ced2f5e322d2a857baa6e79cef04a33b5f9f7c1e985"
+    },
+    "piper_x/urdf/piper_x_description.urdf": {
+      "source_sha256": "a043f9059f51d6376cf1bda701ef6b51249e6daed8b63ae45b5fe4490d4e07c8",
+      "bundled_sha256": "e10d050065d99622f30c75caf53b7bb7a7ab3c4b8c26c3fd81e822702bdbe352"
+    },
+    "piper_x/meshes/dae/link5.dae": {
+      "source_sha256": "8c2a2da46dfe9d13fc8841a990694c77106c27be292fac4fc42a86cd78a2dee1",
+      "bundled_sha256": "8c2a2da46dfe9d13fc8841a990694c77106c27be292fac4fc42a86cd78a2dee1"
+    },
+    "piper_x/meshes/link3.stl": {
+      "source_sha256": "c51994fa4ca6a0577cfc65fe5a666ad47ad6af8dc98fbe81b71c4a7fe8ad09a5",
+      "bundled_sha256": "c51994fa4ca6a0577cfc65fe5a666ad47ad6af8dc98fbe81b71c4a7fe8ad09a5"
+    },
+    "piper_x/meshes/dae/link1.dae": {
+      "source_sha256": "6448c874d7106738d20cdd044e0e88f86262935f0bc3bdc072c5025bcf47ecfd",
+      "bundled_sha256": "6448c874d7106738d20cdd044e0e88f86262935f0bc3bdc072c5025bcf47ecfd"
+    },
+    "piper_x/meshes/dae/link2.dae": {
+      "source_sha256": "05ad1975346a330129dbce02131405dba6f51d74d0e5f3a70ec154ef219d9163",
+      "bundled_sha256": "05ad1975346a330129dbce02131405dba6f51d74d0e5f3a70ec154ef219d9163"
+    },
+    "piper_x/meshes/dae/link3.dae": {
+      "source_sha256": "001b0b97dd514a9f8e6b321e12a8005d17198eb8b60ec443b9bd67251a3790ce",
+      "bundled_sha256": "001b0b97dd514a9f8e6b321e12a8005d17198eb8b60ec443b9bd67251a3790ce"
+    },
+    "piper_x/meshes/link4.stl": {
+      "source_sha256": "10b69bde5305c53fbb4a6dc4e910e8604d54d250a969e6cda8128d8244989831",
+      "bundled_sha256": "10b69bde5305c53fbb4a6dc4e910e8604d54d250a969e6cda8128d8244989831"
+    },
+    "piper_x/meshes/link5.stl": {
+      "source_sha256": "fb7ab27270e6b5fa0b2e6df9fa37722062f4ff397cd4f89883d23551bedd0801",
+      "bundled_sha256": "fb7ab27270e6b5fa0b2e6df9fa37722062f4ff397cd4f89883d23551bedd0801"
+    },
+    "piper_x/meshes/dae/base_link.dae": {
+      "source_sha256": "706008b1e425227d42fb490febb6a54a2a294a39911b8cf4e9ca4b8c61eb42bd",
+      "bundled_sha256": "706008b1e425227d42fb490febb6a54a2a294a39911b8cf4e9ca4b8c61eb42bd"
+    },
+    "piper_x/meshes/link6.stl": {
+      "source_sha256": "8c391520fd963fe4f9b46afcde82ceeab2a93b73c01fc5debe039fe632f597e6",
+      "bundled_sha256": "8c391520fd963fe4f9b46afcde82ceeab2a93b73c01fc5debe039fe632f597e6"
+    },
+    "piper_x/meshes/link2.stl": {
+      "source_sha256": "0316b881cd0bae6c9f8f794fabdee7fbf041f83f2f75980d34b67555fe8a3561",
+      "bundled_sha256": "0316b881cd0bae6c9f8f794fabdee7fbf041f83f2f75980d34b67555fe8a3561"
+    },
+    "piper_x/meshes/base_link.stl": {
+      "source_sha256": "b732cf8a1f8435f51e3ec860f11189c3ec63744d3df008b7d3e9b6505dfc483d",
+      "bundled_sha256": "b732cf8a1f8435f51e3ec860f11189c3ec63744d3df008b7d3e9b6505dfc483d"
+    },
+    "piper_x/meshes/dae/link4.dae": {
+      "source_sha256": "cda6aab6dfefb13d5409a691d7486c4253737f114cca9ada67da36a10fb08123",
+      "bundled_sha256": "cda6aab6dfefb13d5409a691d7486c4253737f114cca9ada67da36a10fb08123"
+    }
+  }
+}

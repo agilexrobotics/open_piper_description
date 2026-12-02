@@ -1,0 +1,20 @@
+-- run_test.py: extra environment variables:
+ - PYTHONDONTWRITEBYTECODE=1
+-- run_test.py: invoking following command in '/home/shvei/agx_arm_sim/open_piper_description':
+ - /usr/bin/python3 -u -m pytest /home/shvei/agx_arm_sim/open_piper_description/tests/test_open_piper.py -o cache_dir=/home/shvei/agx_arm_sim/build/open_piper_description/ament_cmake_pytest/open_piper_models/.cache --junit-xml=/home/shvei/agx_arm_sim/build/open_piper_description/test_results/open_piper_description/open_piper_models.xunit.xml --junit-prefix=open_piper_description
+
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/shvei/agx_arm_sim/build/open_piper_description/ament_cmake_pytest/open_piper_models/.cache
+rootdir: /home/shvei/agx_arm_sim/open_piper_description
+plugins: ament-flake8-0.12.15, ament-copyright-0.12.15, launch-testing-ros-0.19.14, ament-pep257-0.12.15, launch-testing-1.0.15, ament-xmllint-0.12.15, ament-lint-0.12.15, cov-3.0.0, colcon-core-0.21.3
+collected 20 items
+
+tests/test_open_piper.py ....................                            [100%]
+
+- generated xml file: /home/shvei/agx_arm_sim/build/open_piper_description/test_results/open_piper_description/open_piper_models.xunit.xml -
+============================== 20 passed in 8.26s ==============================
+
+
+-- run_test.py: return code 0
+-- run_test.py: verify result file '/home/shvei/agx_arm_sim/build/open_piper_description/test_results/open_piper_description/open_piper_models.xunit.xml'

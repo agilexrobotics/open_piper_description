@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-02",
+  "package": "open_piper_description",
+  "copy_directory": "/tmp/open_piper_standalone_copy_ctbivo3i/src/open_piper_description",
+  "unit_tests": {
+    "tests": 20,
+    "status": "passed"
+  },
+  "reference_rebuild": "passed",
+  "offline_render": "passed",
+  "scope": "Copied self-contained package resolves models and vendored resources from its own root; no original description package lookup",
+  "isolated_ros_build": "passed",
+  "original_package_registered": false,
+  "step_reconversion": {
+    "model": "open_piper600_d435",
+    "status": "passed",
+    "input_sha256": "d74ba43e911eb191b6af03e5244d68b152a677bdea55c0aa16300314e4d57e87",
+    "model_equivalence": "All three reconverted model trees exactly match current standalone package models."
+  },
+  "isolated_ros_runtime": [
+    {
+      "model": "open_piper612_dabai",
+      "mode": "articulated",
+      "with_world": false,
+      "status": "passed",
+      "joint_positions": 12,
+      "fixed_tf": 8,
+      "moving_tf": 12,
+      "log": "config/open_piper/conversion_logs/standalone_open_piper612_dabai_articulated_world0_runtime_qa.log"
+    },
+    {
+      "model": "open_piper612_dabai",
+      "mode": "reference",
+      "with_world": false,
+      "status": "passed",
+      "joint_positions": 0,
+      "fixed_tf": 8,
+      "moving_tf": 0,
+      "log": "config/open_piper/conversion_logs/standalone_open_piper612_dabai_reference_world0_runtime_qa.log"
+    },
+    {
+      "model": "open_piper612_dabai",
+      "mode": "raw",
+      "with_world": false,
+      "status": "passed",
+      "joint_positions": 0,
+      "fixed_tf": 8,
+      "moving_tf": 0,
+      "log": "config/open_piper/conversion_logs/standalone_open_piper612_dabai_raw_world0_runtime_qa.log"
+    }
+  ]
+}

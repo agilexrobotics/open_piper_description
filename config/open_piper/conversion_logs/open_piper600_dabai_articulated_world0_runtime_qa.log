@@ -1,0 +1,47 @@
+[INFO] [launch]: All log files can be found below /home/shvei/.ros/log/2026-12-02-10-26-18-948114-shvei-Bellator-N176B-218739
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Open Piper: articulated / open_piper600_dabai
+[INFO] [launch.user]: VISUALIZATION PROTOTYPE: grippers locked; mounting and wrist attachment assumptions are NOT hardware calibration or validated dynamics.
+[INFO] [robot_state_publisher-1]: process started with pid [218740]
+[INFO] [joint_state_publisher-2]: process started with pid [218742]
+[robot_state_publisher-1] [INFO] [1796178379.080501991] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-1] [INFO] [1796178379.080589589] [robot_state_publisher]: got segment left_arm_base_link
+[robot_state_publisher-1] [INFO] [1796178379.080597264] [robot_state_publisher]: got segment left_arm_link_1
+[robot_state_publisher-1] [INFO] [1796178379.080601900] [robot_state_publisher]: got segment left_arm_link_2
+[robot_state_publisher-1] [INFO] [1796178379.080605876] [robot_state_publisher]: got segment left_arm_link_3
+[robot_state_publisher-1] [INFO] [1796178379.080609446] [robot_state_publisher]: got segment left_arm_link_4
+[robot_state_publisher-1] [INFO] [1796178379.080613015] [robot_state_publisher]: got segment left_arm_link_5
+[robot_state_publisher-1] [INFO] [1796178379.080616585] [robot_state_publisher]: got segment left_arm_link_6
+[robot_state_publisher-1] [INFO] [1796178379.080620137] [robot_state_publisher]: got segment left_gripper_link
+[robot_state_publisher-1] [INFO] [1796178379.080623745] [robot_state_publisher]: got segment left_wrist_camera_link
+[robot_state_publisher-1] [INFO] [1796178379.080627732] [robot_state_publisher]: got segment mast_camera_link
+[robot_state_publisher-1] [INFO] [1796178379.080631469] [robot_state_publisher]: got segment mast_link
+[robot_state_publisher-1] [INFO] [1796178379.080635188] [robot_state_publisher]: got segment right_arm_base_link
+[robot_state_publisher-1] [INFO] [1796178379.080638923] [robot_state_publisher]: got segment right_arm_link_1
+[robot_state_publisher-1] [INFO] [1796178379.080642452] [robot_state_publisher]: got segment right_arm_link_2
+[robot_state_publisher-1] [INFO] [1796178379.080645900] [robot_state_publisher]: got segment right_arm_link_3
+[robot_state_publisher-1] [INFO] [1796178379.080649405] [robot_state_publisher]: got segment right_arm_link_4
+[robot_state_publisher-1] [INFO] [1796178379.080652958] [robot_state_publisher]: got segment right_arm_link_5
+[robot_state_publisher-1] [INFO] [1796178379.080656371] [robot_state_publisher]: got segment right_arm_link_6
+[robot_state_publisher-1] [INFO] [1796178379.080659860] [robot_state_publisher]: got segment right_gripper_link
+[robot_state_publisher-1] [INFO] [1796178379.080663341] [robot_state_publisher]: got segment right_wrist_camera_link
+[joint_state_publisher-2] [INFO] [1796178379.358578241] [joint_state_publisher]: Waiting for robot_description to be published on the robot_description topic...
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [joint_state_publisher-2]: sending signal 'SIGINT' to process[joint_state_publisher-2]
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[robot_state_publisher-1] [INFO] [1796178379.465590119] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[joint_state_publisher-2] Traceback (most recent call last):
+[joint_state_publisher-2]   File "/opt/ros/humble/lib/joint_state_publisher/joint_state_publisher", line 33, in <module>
+[joint_state_publisher-2]     sys.exit(load_entry_point('joint-state-publisher==2.4.0', 'console_scripts', 'joint_state_publisher')())
+[joint_state_publisher-2]   File "/opt/ros/humble/lib/python3.10/site-packages/joint_state_publisher/joint_state_publisher.py", line 470, in main
+[joint_state_publisher-2]     jsp.destroy_node()
+[joint_state_publisher-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[robot_state_publisher-1] [INFO] [1796178379.468761647] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[joint_state_publisher-2]     self.destroy_service(self._services[0])
+[joint_state_publisher-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[joint_state_publisher-2]     service.destroy()
+[joint_state_publisher-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[joint_state_publisher-2]     self.__service.destroy_when_not_in_use()
+[joint_state_publisher-2] KeyboardInterrupt
+[ERROR] [joint_state_publisher-2]: process has died [pid 218742, exit code -2, cmd '/opt/ros/humble/lib/joint_state_publisher/joint_state_publisher --ros-args --params-file /home/shvei/agx_arm_sim/install/open_piper_description/share/open_piper_description/config/open_piper/open_piper600_dabai_joint_defaults.yaml'].
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 218740]
