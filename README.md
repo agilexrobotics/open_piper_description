@@ -10,27 +10,16 @@ Open Piper 双臂设备的 ROS 2 模型描述包，提供 **Piper / Piper X、60
 
 ### 构建功能包
 
-在当前工作空间中执行：
+
+将整个 `open_piper_description` 目录放入其 `src/` 目录，然后在工作空间根目录安装依赖并构建：
 
 ```bash
-source /opt/ros/humble/setup.bash
-cd /home/shvei/agx_arm_sim
-
-PATH=/usr/bin:/bin:/opt/ros/humble/bin:$PATH \
-  /usr/bin/colcon build --packages-select open_piper_description \
-  --cmake-args -DBUILD_TESTING=OFF -DPython3_EXECUTABLE=/usr/bin/python3
-
-source install/setup.bash
-```
-
-如果使用其他工作空间，将整个 `open_piper_description` 目录放入其 `src/` 目录，然后在工作空间根目录安装依赖并构建：
-
-```bash
-source /opt/ros/humble/setup.bash
-cd ~/open_piper_ws
+mkdir -p open_piper_ws/src
+cd ~/open_piper_ws/src
+git clone https://github.com/agilexrobotics/open_piper_description.git
 rosdep install --from-paths src --ignore-src -r -y
-colcon build --packages-select open_piper_description \
-  --cmake-args -DBUILD_TESTING=OFF -DPython3_EXECUTABLE=/usr/bin/python3
+colcon build 
+source /opt/ros/humble/setup.bash
 source install/setup.bash
 ```
 
@@ -38,7 +27,7 @@ source install/setup.bash
 
 ```bash
 source /opt/ros/humble/setup.bash
-source /home/shvei/agx_arm_sim/install/setup.bash
+source ~/open_piper_ws/install/setup.bash
 ```
 
 ### 在 RViz 中调整机械臂关节
