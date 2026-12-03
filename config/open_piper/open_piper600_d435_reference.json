@@ -1,6 +1,6 @@
 {
   "model": "open_piper600_d435",
-  "frame_schema_version": 2,
+  "frame_schema_version": 3,
   "status": "all-fixed semantic physical geometry reference",
   "source_sha256": "d74ba43e911eb191b6af03e5244d68b152a677bdea55c0aa16300314e4d57e87",
   "camera_type": "d435",

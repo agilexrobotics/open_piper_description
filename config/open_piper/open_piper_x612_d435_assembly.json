@@ -18,7 +18,7 @@
   "source_axes_preserved": true,
   "colors": "category-based display colors, not source face colors",
   "collision_meshes": false,
-  "urdf": "urdf/open_piper/open_piper_x612_d435_static.urdf",
+  "urdf": "urdf/open_piper/open_piper_x612_d435_raw.urdf",
   "world_bounds_m": [
     [
       -1.087321730229324,

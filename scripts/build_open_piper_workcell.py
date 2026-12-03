@@ -2,7 +2,8 @@
 """Build an Open Piper / Piper X workcell from a STEP assembly manifest and existing URDF.
 
 Outputs a physical-geometry reference, a 12-axis articulated VISUALIZATION
-PROTOTYPE, a reusable prefixed arm macro, and initial joint positions.
+PROTOTYPE, a zero-pose fixed counterpart, model-specific prefixed arm macros,
+and initial joint positions.
 No hardware calibration, finger articulation or rigid-body dynamics is inferred.
 """
 from __future__ import annotations
@@ -224,7 +225,7 @@ def solve_pose(arm, target, np, Rotation, least_squares):
                          f"{position_error} m, {rotation_error} rad; keep using the reference model")
     return {j.get("name"): float(q) for j, q in zip(joints, fitted_q)}, {
         "position_error_m": position_error, "normal_angle_error_rad": rotation_error,
-        "flange_roll": "NOT inferred; joint6 initial value is 0 and CAD attachments retain their relative rotation",
+        "flange_roll": "NOT inferred; joint6 initial value is 0; accessory orientations are not hardware-calibrated",
         "target_frame_assumption": "CAD flange origin and normal used as geometric wrist target; manufacturer NOT verified"}, actual
 
 
@@ -356,19 +357,24 @@ def write_reference(manifest, urdf_dir, vtk, np, numpy_from_vtk):
     return reference, cameras, body_path, camera_info, cad_to_ros
 
 
-def write_arm_macro(arm, arm_type, urdf_dir, np):
-    macro_name = "open_" + arm_type + "_arm"
-    macro_file = arm_type + "_arm.urdf.xacro"
-    macro_root = ET.Element("robot", {"name": arm_type + "_arm_macro"})
-    macro = ET.SubElement(macro_root, f"{{{XACRO}}}macro", {"name": macro_name, "params": "prefix parent xyz rpy"})
-    for node in semantic_arm_elements(arm, "${prefix}"):
-        macro.append(node)
-    mount = fixed_joint("${prefix}base_link_mount_joint", "${parent}", "${prefix}base_link", np.eye(4))
-    mount.find("origin").set("xyz", "${xyz}")
-    mount.find("origin").set("rpy", "${rpy}")
-    macro.append(mount)
+def write_arm_macro(arm, model, urdf_dir, np):
+    """Write model-specific arm macros without changing source joint frames."""
+    macro_file = model + "_arms.urdf.xacro"
+    macro_root = ET.Element("robot", {"name": model + "_arm_macros"})
+    macro_names = {}
+    for side in ("left", "right"):
+        macro_name = f"open_{model}_{side}_arm"
+        macro_names[side] = macro_name
+        macro = ET.SubElement(macro_root, f"{{{XACRO}}}macro", {
+            "name": macro_name, "params": "prefix parent xyz rpy"})
+        for node in semantic_arm_elements(arm, "${prefix}"):
+            macro.append(node)
+        mount = fixed_joint("${prefix}base_link_mount_joint", "${parent}", "${prefix}base_link", np.eye(4))
+        mount.find("origin").set("xyz", "${xyz}")
+        mount.find("origin").set("rpy", "${rpy}")
+        macro.append(mount)
     write_xml(urdf_dir / macro_file, macro_root)
-    return macro_name, macro_file
+    return macro_names, macro_file
 
 
 def build(args):
@@ -398,7 +404,7 @@ def build(args):
     arm = ET.parse(ROOT / f"vendor/agx_arm_urdf/{arm_type}/urdf/{arm_type}_description.urdf").getroot()
     articulated = copy.deepcopy(reference)
     articulated.set("name", model + "_articulated")
-    removed, entries, joint_positions = set(), [], {}
+    removed, entries, joint_positions, cad_fit_joint_positions = set(), [], {}, {}
     grippers = [c for c in records if c["product_name"].startswith("夹爪对外")]
     if arm_type == "piper" and len(grippers) != 2:
         raise ValueError("Expected two locked external Piper gripper definitions")
@@ -433,9 +439,9 @@ def build(args):
                      "alignment": alignment, "target_info": target_info})
     context = make_context(manifest, work, cameras, camera_info, np)
     raw = source_assembly(manifest, np)
-    semantic_raw, raw_geometry = fixed_model(manifest, raw, context, "static", np)
+    semantic_raw, raw_geometry = fixed_model(manifest, raw, context, "raw", np)
     semantic_reference, reference_geometry = fixed_model(manifest, reference, context, "reference", np)
-    write_xml(urdf_dir / f"{model}_static.urdf", semantic_raw)
+    write_xml(urdf_dir / f"{model}_raw.urdf", semantic_raw)
     write_xml(urdf_dir / f"{model}_reference.urdf", semantic_reference)
     config_dir = ROOT / "config/open_piper"
     reference_report = {"model": model, "frame_schema_version": FRAME_SCHEMA_VERSION,
@@ -453,11 +459,12 @@ def build(args):
                 np.allclose(previous["cad_to_base_m"], context["cad_to_base"], atol=1e-12, rtol=0)):
             # A reference-only refresh must not erase migration information for
             # an already valid, unchanged articulated artifact.
-            for key in ("legacy_link_mapping", "legacy_joint_mapping", "previous_world_to_base_m", "side_migration"):
+            for key in ("legacy_link_mapping", "legacy_joint_mapping", "previous_world_to_base_m", "side_migration", "wrist_camera_mount_position", "wrist_accessory_mount_restoration"):
                 if key in previous:
                     mapping[key] = previous[key]
-            if "articulated" in previous.get("geometry_mapping", {}):
-                mapping["geometry_mapping"]["articulated"] = previous["geometry_mapping"]["articulated"]
+            for mode in ("articulated", "static"):
+                if mode in previous.get("geometry_mapping", {}):
+                    mapping["geometry_mapping"][mode] = previous["geometry_mapping"][mode]
     mapping_path.write_text(json.dumps(mapping, ensure_ascii=False, indent=2) + "\n")
     if args.reference_only:
         print(f"Wrote semantic fixed reference/raw models for {model}; no IK or articulated output")
@@ -467,10 +474,12 @@ def build(args):
             item[k] for k in ("side", "assembly", "cad_arm", "gripper", "flange_pose", "attachments", "base_pose", "alignment", "target_info"))
         values, fit, wrist_in_base = solve_pose(arm, np.linalg.inv(base_pose) @ flange_pose, np, Rotation, least_squares)
         wrist_pose = base_pose @ wrist_in_base
-        joint_positions.update({side + "_" + name: value for name, value in values.items()})
+        joint_positions.update({side + "_" + name: 0.0 for name in values})
+        cad_fit_joint_positions.update({side + "_" + name: value for name, value in values.items()})
         entries.append({"side": side, "base_pose_cad_m": base_pose.tolist(),
                         "flange_pose_cad_m": flange_pose.tolist(), "wrist_pose_cad_m": wrist_pose.tolist(),
-                        "alignment": alignment, "ik": fit, "wrist_frame_identification": target_info,
+                        "alignment": alignment, "ik": fit, "cad_fit_joint_positions": values,
+                        "wrist_frame_identification": target_info,
                         "locked_gripper_source": gripper["product_name"]})
         for node in arm_elements(arm, side + "_"):
             articulated.append(node)
@@ -520,14 +529,22 @@ def build(args):
               "status": "VISUALIZATION PROTOTYPE, NOT hardware/dynamics ready",
               "source_sha256": manifest["source_sha256"],
               "cad_to_ros_m": cad_to_ros.tolist(), "arms": entries,
-              "joint_positions": joint_positions, "grippers": "locked CAD meshes; no inferred finger joints",
+              "joint_positions": joint_positions,
+              "cad_fit_joint_positions": cad_fit_joint_positions,
+              "joint_zero_definition": "Source Piper URDF joint coordinates; display defaults are zero and are NOT hardware calibration",
+              "grippers": "locked CAD meshes; no inferred finger joints",
+              "wrist_accessory_frame_alignment": ("Piper X: original CAD gripper/camera/bracket mounts restored, no axis alignment; J6 and zero joint coordinates unchanged" if arm_type == "piper_x" else "Piper: gripper/camera/bracket +Y aligned to link_6 +Y; gripper/J6 unchanged; rigid camera/bracket position restored from CAD gripper-relative mounts"),
               "camera_geometry": camera_info, "camera_body_mesh": body_path.relative_to(ROOT).as_posix(),
               "camera_frames": "CAD definition frames, NOT calibrated optical frames",
               "wrist_attachment_assumption": moved_attachments,
               "new_fixed_parts_inertias": "not provided; original arm inertias retained without revalidation"}
     semantic_articulated, geometry, link_map, joint_map, old_to_base = articulated_model(
         manifest, articulated, context, report, np)
+    for key in ("wrist_camera_mount_position", "wrist_accessory_mount_restoration"):
+        if key in report:
+            mapping[key] = copy.deepcopy(report[key])
     mapping["geometry_mapping"]["articulated"] = geometry
+    mapping["geometry_mapping"]["static"] = copy.deepcopy(geometry)
     def previous_name(name):
         # Prior models called the smaller CAD-X arm left. The right-handed body
         # convention calls the larger CAD-X arm left. Preserve explicit aliases.
@@ -540,16 +557,21 @@ def build(args):
     mapping["previous_world_to_base_m"] = old_to_base.tolist()
     report["legacy_joint_positions"] = {previous_name(k): v for k, v in joint_positions.items()}
     report["joint_positions"] = {joint_map[name]: value for name, value in joint_positions.items()}
+    report["cad_fit_joint_positions"] = {
+        joint_map[name]: value for name, value in cad_fit_joint_positions.items()}
     report["legacy_cad_to_ros_m"] = report.pop("cad_to_ros_m")
     report["frame_schema_version"] = FRAME_SCHEMA_VERSION
     report["cad_to_base_m"] = context["cad_to_base"].tolist()
     report["camera_frames"] = mapping["camera_frames"]
     for item in report["arms"]:
         item["base_pose_robot_m"] = (context["cad_to_base"] @ np.array(item["base_pose_cad_m"])).tolist()
+    accessory_parents = {joint.find("child").get("link"): joint.find("parent").get("link")
+                         for joint in semantic_articulated.findall("joint")}
+    report["wrist_camera_bracket_frames"] = mapping["wrist_camera_bracket_frames"]
     report["wrist_attachment_assumption"] = [
         {**item, "source_component": item["component"], "component": link_map[item["component"]],
-         "parent": link_map[item["parent"]]} for item in moved_attachments]
-    macro_name, macro_file = write_arm_macro(arm, arm_type, urdf_dir, np)
+         "parent": accessory_parents[link_map[item["component"]]]} for item in moved_attachments]
+    macro_names, macro_file = write_arm_macro(arm, model, urdf_dir, np)
     entry_xacro = copy.deepcopy(semantic_articulated)
     entry_xacro.insert(0, ET.Element(f"{{{XACRO}}}include", {"filename": macro_file}))
     arm_link_names = {side + "_arm_" + semantic_arm_name(n.get("name"))
@@ -558,18 +580,18 @@ def build(args):
         if (node.tag == "link" and node.get("name") in arm_link_names) or (
                 node.tag == "joint" and node.find("child").get("link") in arm_link_names):
             entry_xacro.remove(node)
-    # The link6 flange/bracket geometry must be retained when replacing arm links
+    # The link6 flange geometry must be retained when replacing arm links
     # with macros; express it as xacro insert_blocks on the arm macro.
     macro_root = ET.parse(urdf_dir / macro_file).getroot()
-    macro = macro_root.find(f"{{{XACRO}}}macro")
-    macro.set("params", "prefix parent xyz rpy **wrist_geometry")
-    macro.find("link[@name='${prefix}link_6']").append(
-        ET.Element(f"{{{XACRO}}}insert_block", {"name": "wrist_geometry"}))
+    for macro in macro_root.findall(f"{{{XACRO}}}macro"):
+        macro.set("params", "prefix parent xyz rpy **wrist_geometry")
+        macro.find("link[@name='${prefix}link_6']").append(
+            ET.Element(f"{{{XACRO}}}insert_block", {"name": "wrist_geometry"}))
     write_xml(urdf_dir / macro_file, macro_root)
     for item in report["arms"]:
         side = item["side"]
         mount_origin = semantic_articulated.find(f"joint[@name='{side}_arm_base_link_mount_joint']/origin")
-        invocation = ET.SubElement(entry_xacro, f"{{{XACRO}}}{macro_name}", {
+        invocation = ET.SubElement(entry_xacro, f"{{{XACRO}}}{macro_names[side]}", {
             "prefix": side + "_arm_", "parent": "base_link",
             "xyz": mount_origin.get("xyz"), "rpy": mount_origin.get("rpy")})
         block = ET.SubElement(invocation, "wrist_geometry")
@@ -585,7 +607,21 @@ def build(args):
     (config_dir / f"{model}_frames.json").write_text(json.dumps(mapping, ensure_ascii=False, indent=2) + "\n")
     write_xml(urdf_dir / f"{model}_articulated.urdf.xacro", entry_xacro)
     write_xml(marker, semantic_articulated)
-    print(f"Wrote reference URDF, articulated URDF/Xacro, prefixed arm macro and configuration for {model}")
+
+    # A fixed/static counterpart must depict the exact same q=0 pose as the
+    # articulated model, not the original STEP arm assembly's fitted pose.
+    semantic_static = copy.deepcopy(semantic_articulated)
+    semantic_static.set("name", model + "_static")
+    for joint in semantic_static.findall("joint"):
+        if joint.get("type") != "revolute":
+            continue
+        joint.set("type", "fixed")
+        for tag in ("axis", "limit", "dynamics", "calibration", "safety_controller", "mimic"):
+            element = joint.find(tag)
+            if element is not None:
+                joint.remove(element)
+    write_xml(urdf_dir / f"{model}_static.urdf", semantic_static)
+    print(f"Wrote CAD reference, raw assembly, articulated and zero-pose static models for {model}")
     print(f"{arm_type} / {camera_info['camera_type']}: 12 revolute joints, locked CAD grippers")
     for entry in entries:
         print(entry["side"], "IK", entry["ik"], "base alignment", entry["alignment"])

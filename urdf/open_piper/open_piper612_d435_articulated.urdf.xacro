@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="open_piper612_d435_articulated">
-  <xacro:include filename="piper_arm.urdf.xacro" />
+  <xacro:include filename="open_piper612_d435_arms.urdf.xacro" />
   <!--VISUALIZATION PROTOTYPE: semantic frames, 12 arm joints, locked grippers. Not calibrated hardware/dynamics.-->
   <link name="base_link">
     <visual name="base_link_visual_0">
@@ -61,7 +61,7 @@
       <material name="left_gripper_link_material_0">
         <color rgba="0.24 0.26 0.29 1" />
       </material>
-      <origin xyz="-0.00819032135929 -0.00135652822223 -0.0124127298582" rpy="-0.373997538856 1.50182382247 1.20836572211" />
+      <origin xyz="-0.00819032135923 -0.00135652822223 -0.0124127298582" rpy="-0.373997538858 1.50182382247 1.20836572211" />
     </visual>
   </link>
   <link name="right_gripper_link">
@@ -72,7 +72,7 @@
       <material name="right_gripper_link_material_0">
         <color rgba="0.24 0.26 0.29 1" />
       </material>
-      <origin xyz="-0.00819032135932 -0.00135652822224 -0.0124127298582" rpy="-0.37399753886 1.50182382247 1.2083657221" />
+      <origin xyz="-0.00819032135933 -0.00135652822223 -0.0124127298582" rpy="-0.373997538848 1.50182382247 1.20836572211" />
     </visual>
   </link>
   <link name="left_wrist_camera_link">
@@ -83,7 +83,7 @@
       <material name="left_wrist_camera_link_material_0">
         <color rgba="0.12 0.13 0.15 1" />
       </material>
-      <origin xyz="0.0118478674725 0.00040137614604 -0.00396446274773" rpy="1.89462911625 -0.0641979280736 1.58317353732" />
+      <origin xyz="0.0118478674726 0.000401376146005 -0.00396446274768" rpy="1.89462911625 -0.0641979280663 1.58317353732" />
     </visual>
   </link>
   <link name="right_wrist_camera_link">
@@ -94,7 +94,29 @@
       <material name="right_wrist_camera_link_material_0">
         <color rgba="0.12 0.13 0.15 1" />
       </material>
-      <origin xyz="0.0118478674725 0.000401376146019 -0.0039644627477" rpy="1.89462911625 -0.0641979280709 1.58317353732" />
+      <origin xyz="0.0118478674726 0.000401376146037 -0.00396446274774" rpy="1.89462911625 -0.0641979280745 1.58317353732" />
+    </visual>
+  </link>
+  <link name="left_wrist_camera_bracket_link">
+    <visual name="left_wrist_camera_bracket_link_visual_0">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_003_m_d088_180006_a.stl" />
+      </geometry>
+      <material name="left_wrist_camera_bracket_link_material_0">
+        <color rgba="0.52 0.55 0.6 1" />
+      </material>
+      <origin xyz="-0.160332676542 0.0252213903407 -0.186924696404" rpy="1.6072319438 0.0640724026774 -1.55346646044" />
+    </visual>
+  </link>
+  <link name="right_wrist_camera_bracket_link">
+    <visual name="right_wrist_camera_bracket_link_visual_0">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_003_m_d088_180006_a.stl" />
+      </geometry>
+      <material name="right_wrist_camera_bracket_link_material_0">
+        <color rgba="0.52 0.55 0.6 1" />
+      </material>
+      <origin xyz="-0.160332676542 0.0252213903412 -0.186924696405" rpy="1.60723194381 0.0640724026779 -1.55346646044" />
     </visual>
   </link>
   <joint name="mast_link_mount_joint" type="fixed">
@@ -110,47 +132,37 @@
   <joint name="left_gripper_link_mount_joint" type="fixed">
     <parent link="left_arm_link_6" />
     <child link="left_gripper_link" />
-    <origin xyz="-0.00189197114482 -0.00330687235048 0.0630895895063" rpy="0.543212870618 -1.55033248144 0.469652171769" />
+    <origin xyz="-0.00189197123907 -0.00330687230846 0.0630895895013" rpy="0 -1.55254766618 0" />
   </joint>
   <joint name="right_gripper_link_mount_joint" type="fixed">
     <parent link="right_arm_link_6" />
     <child link="right_gripper_link" />
-    <origin xyz="-0.00189224266398 -0.0033072858494 0.0631541143836" rpy="0.543212883868 -1.55033248165 0.469652170155" />
+    <origin xyz="-0.00189224288762 -0.00330728566103 0.063154114341" rpy="0 -1.55254766569 0" />
+  </joint>
+  <joint name="left_wrist_camera_bracket_link_mount_joint" type="fixed">
+    <parent link="left_arm_link_6" />
+    <child link="left_wrist_camera_bracket_link" />
+    <origin xyz="-0.0480347427478 -0.0226490861016 0.0164175645962" rpy="0 -1.55254766618 0" />
+  </joint>
+  <joint name="right_wrist_camera_bracket_link_mount_joint" type="fixed">
+    <parent link="right_arm_link_6" />
+    <child link="right_wrist_camera_bracket_link" />
+    <origin xyz="-0.0480350144189 -0.0226494994542 0.0164820894583" rpy="0 -1.55254766569 0" />
   </joint>
   <joint name="left_wrist_camera_link_mount_joint" type="fixed">
-    <parent link="left_arm_link_6" />
+    <parent link="left_wrist_camera_bracket_link" />
     <child link="left_wrist_camera_link" />
-    <origin xyz="-0.00946999443947 -0.0810346521761 0.0214447260976" rpy="0.543212870618 -1.55033248144 0.469652171769" />
+    <origin xyz="0.00501201029655 -0.0158255612738 0.0239321419551" rpy="0 0 0" />
   </joint>
   <joint name="right_wrist_camera_link_mount_joint" type="fixed">
-    <parent link="right_arm_link_6" />
+    <parent link="right_wrist_camera_bracket_link" />
     <child link="right_wrist_camera_link" />
-    <origin xyz="-0.00947026505177 -0.0810350657492 0.0215092509482" rpy="0.543212883868 -1.55033248165 0.469652170155" />
+    <origin xyz="0.00501201029655 -0.0158255612738 0.0239321419551" rpy="0 0 0" />
   </joint>
-  <xacro:open_piper_arm prefix="left_arm_" parent="base_link" xyz="0 0.306 0" rpy="4.89658886015e-12 0 0">
-    <wrist_geometry>
-      <visual name="left_arm_link_6_visual_1">
-        <geometry>
-          <mesh filename="package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_003_m_d088_180006_a.stl" />
-        </geometry>
-        <material name="left_arm_link_6_material_1">
-          <color rgba="0.52 0.55 0.6 1" />
-        </material>
-        <origin xyz="0.064295400623 0.11803146929 -0.147124754418" rpy="-3.12307143807 -0.00561475611927 -0.493656792241" />
-      </visual>
-    </wrist_geometry>
-  </xacro:open_piper_arm>
-  <xacro:open_piper_arm prefix="right_arm_" parent="base_link" xyz="0 -0.306 0" rpy="4.89658886015e-12 0 0">
-    <wrist_geometry>
-      <visual name="right_arm_link_6_visual_1">
-        <geometry>
-          <mesh filename="package://open_piper_description/meshes/open_piper/open_piper612_d435/shape_003_m_d088_180006_a.stl" />
-        </geometry>
-        <material name="right_arm_link_6_material_1">
-          <color rgba="0.52 0.55 0.6 1" />
-        </material>
-        <origin xyz="0.0642951277057 0.118031056632 -0.147060229496" rpy="-3.12307143775 -0.00561475601612 -0.49365678061" />
-      </visual>
-    </wrist_geometry>
-  </xacro:open_piper_arm>
+  <xacro:open_open_piper612_d435_left_arm prefix="left_arm_" parent="base_link" xyz="0 0.306 0" rpy="4.89658886015e-12 0 0">
+    <wrist_geometry />
+  </xacro:open_open_piper612_d435_left_arm>
+  <xacro:open_open_piper612_d435_right_arm prefix="right_arm_" parent="base_link" xyz="0 -0.306 0" rpy="4.89658886015e-12 0 0">
+    <wrist_geometry />
+  </xacro:open_open_piper612_d435_right_arm>
 </robot>

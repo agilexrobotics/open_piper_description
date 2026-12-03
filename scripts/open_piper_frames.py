@@ -13,7 +13,10 @@ import xml.etree.ElementTree as ET
 from open_piper_common import rotation_from_rpy, rpy_from_rotation, vector_text
 from step_to_urdf import component_color
 
-FRAME_SCHEMA_VERSION = 2
+FRAME_SCHEMA_VERSION = 3
+# Installation transform revision; the public TF topology/schema is unchanged.
+PIPER_WRIST_MOUNT_POSITION_VERSION = 1
+PIPER_X_WRIST_MOUNT_VERSION = 1
 
 
 def origin_pose(node, np):
@@ -37,6 +40,28 @@ def fixed_joint(parent, child, transform):
     ET.SubElement(result, 'parent', link=parent)
     ET.SubElement(result, 'child', link=child)
     set_origin(result, transform)
+    return result
+
+
+def align_child_y_with_parent_y(transform, np):
+    """Rotate a wrist accessory frame so +Y follows the parent frame's +Y.
+
+    Preserve the child origin and keep its current +X direction as close as
+    possible: project +X onto the plane perpendicular to the target +Y, then
+    rebuild the right-handed frame. This is the small geometric correction
+    needed to make the requested Y-axis alignment exact when CAD axes are not
+    perfectly orthogonal. It does not alter the parent/J6 frame.
+    """
+    result = np.array(transform, dtype=float, copy=True)
+    target_y = np.array([0.0, 1.0, 0.0])
+    current_x = result[:3, 0]
+    corrected_x = current_x - target_y * np.dot(current_x, target_y)
+    norm = np.linalg.norm(corrected_x)
+    if norm < 1e-10:
+        raise ValueError('Cannot align gripper +Y: child +X is parallel to parent +Y')
+    corrected_x /= norm
+    corrected_z = np.cross(corrected_x, target_y)
+    result[:3, :3] = np.column_stack((corrected_x, target_y, corrected_z))
     return result
 
 
@@ -150,9 +175,17 @@ def make_context(manifest, work, cameras, camera_info, np):
         elif product in ('M-D088-180006-A', 'M-COMA-340012-B'):
             center = component_center(c, np)
             index = int(np.argmin([np.linalg.norm(center-component_center(w['gripper'], np)) for w in work]))
-            roles[c['link']] = work[index]['side'] + '_arm_link_6'
+            name = work[index]['side'] + '_wrist_camera_bracket_link'
+            if name in frames:
+                raise ValueError(f'Ambiguous wrist camera bracket assignment: {name}')
+            bracket = np.eye(4)
+            bracket[:3, 3] = (cad_to_base @ np.r_[center, 1.])[:3]
+            frames[name] = bracket
+            roles[c['link']] = name
         else:
             raise ValueError(f'Unmapped physical CAD part: {c["link"]}: {product}')
+    if not all(f'{side}_wrist_camera_bracket_link' in frames for side in ('left', 'right')):
+        raise ValueError('Expected one camera bracket on each wrist')
     return {'frames': frames, 'roles': roles, 'cad_to_base': cad_to_base, 'midpoint': midpoint}
 
 
@@ -184,7 +217,9 @@ def fixed_model(manifest, source, context, mode, np):
             continue
         if name == 'mast_camera_link':
             parent = 'mast_link'
-        elif name.endswith('_gripper_link') or name.endswith('_wrist_camera_link'):
+        elif name.endswith('_wrist_camera_link'):
+            parent = name.split('_')[0] + '_wrist_camera_bracket_link'
+        elif name.endswith(('_gripper_link', '_wrist_camera_bracket_link')):
             parent = name.split('_')[0] + '_arm_base_link'
         else:
             parent = 'base_link'
@@ -208,8 +243,11 @@ def articulated_model(manifest, legacy, context, report, np):
     frames = {name: value.copy() for name, value in context['frames'].items()}
     old_cad_to_ros = np.array(report['cad_to_ros_m'])
     old_world_to_base = context['cad_to_base'] @ np.linalg.inv(old_cad_to_ros)
-    # Obtain original nominal transforms without changing single-arm kinematics.
+    # Reconstruct the CAD-fitted arm transforms only to retain the measured CAD
+    # accessory mounts. The exported joint frames and display defaults remain
+    # those of the source URDF, with q=0 as the initial pose.
     from scipy.spatial.transform import Rotation
+    fit_positions = report.get('cad_fit_joint_positions', report['joint_positions'])
     old_frames = {'world': np.eye(4)}
     joints = list(legacy.findall('joint'))
     while joints:
@@ -221,7 +259,7 @@ def articulated_model(manifest, legacy, context, report, np):
             motion = np.eye(4)
             if joint.get('type') == 'revolute':
                 axis = np.array([float(v) for v in joint.find('axis').get('xyz').split()])
-                motion[:3, :3] = Rotation.from_rotvec(axis*report['joint_positions'][joint.get('name')]).as_matrix()
+                motion[:3, :3] = Rotation.from_rotvec(axis*fit_positions[joint.get('name')]).as_matrix()
             old_frames[joint.find('child').get('link')] = old_frames[parent] @ origin_pose(joint.find('origin'), np) @ motion
             joints.remove(joint)
             progressed = True
@@ -243,7 +281,8 @@ def articulated_model(manifest, legacy, context, report, np):
         node.set('name', new_name)
         robot.append(node)
     for name in ('base_link', 'mast_link', 'mast_camera_link', 'left_gripper_link', 'right_gripper_link',
-                 'left_wrist_camera_link', 'right_wrist_camera_link'):
+                 'left_wrist_camera_link', 'right_wrist_camera_link',
+                 'left_wrist_camera_bracket_link', 'right_wrist_camera_bracket_link'):
         ET.SubElement(robot, 'link', name=name)
     for source in legacy.findall('joint'):
         if source.get('type') != 'revolute':
@@ -257,11 +296,66 @@ def articulated_model(manifest, legacy, context, report, np):
         for tag in ('parent', 'child'):
             node.find(tag).set('link', link_mapping[node.find(tag).get('link')])
         robot.append(node)
+    # Keep the original CAD frames for mesh-origin compensation. Apply the
+    # existing camera correction to its complete rigid bracket/camera assembly.
+    # Never correct the parts independently: that breaks their mounting fit.
+    # Ordinary Piper also needs its source CAD gripper-relative position restored;
+    # retaining the camera center during alignment incorrectly leaves it beside
+    # the gripper. Piper X instead retains the original CAD accessory mounts.
+    local_mounts = {}
+    if report['arm_type'] == 'piper':
+        report['wrist_camera_mount_position'] = {
+            'version': PIPER_WRIST_MOUNT_POSITION_VERSION,
+            'source': 'source STEP assembly camera/bracket poses relative to the CAD gripper frame',
+            'method': 'translate the rigid camera/bracket assembly to its CAD gripper-relative mount; preserve aligned orientations and J6/gripper transforms',
+            'arms': {}}
+    else:
+        report['wrist_accessory_mount_restoration'] = {
+            'version': PIPER_X_WRIST_MOUNT_VERSION,
+            'source': 'original STEP/CAD gripper, wrist-camera and bracket installation transforms',
+            'method': 'retain original CAD mounts without Y-axis alignment; independent bracket TF retained; arm joints stay at zero'}
+    for side in ('left', 'right'):
+        wrist = frames[f'{side}_arm_link_6']
+        gripper_name = f'{side}_gripper_link'
+        camera_name = f'{side}_wrist_camera_link'
+        bracket_name = f'{side}_wrist_camera_bracket_link'
+        gripper_mount = np.linalg.inv(wrist) @ frames[gripper_name]
+        old_camera = np.linalg.inv(wrist) @ frames[camera_name]
+        new_camera = old_camera.copy()
+        if report['arm_type'] == 'piper':
+            gripper_mount = align_child_y_with_parent_y(gripper_mount, np)
+            new_camera = align_child_y_with_parent_y(old_camera, np)
+        if report['arm_type'] == 'piper':
+            cad_camera_in_gripper = np.linalg.inv(frames[gripper_name]) @ frames[camera_name]
+            # Change translation ONLY. The existing aligned rotation stays
+            # untouched, and the bracket follows through its rigid camera mount.
+            new_camera[:3, 3] = (gripper_mount @ cad_camera_in_gripper)[:3, 3]
+            report['wrist_camera_mount_position']['arms'][side] = {
+                'reference_frame': gripper_name,
+                'cad_camera_in_gripper_m': cad_camera_in_gripper.tolist(),
+                'cad_bracket_in_gripper_m': (np.linalg.inv(frames[gripper_name]) @ frames[bracket_name]).tolist(),
+                'translation_delta_in_j6_m': (new_camera[:3, 3] - old_camera[:3, 3]).tolist()}
+        # Compute in parent coordinates directly: unnecessary world/local
+        # round trips amplify numerical noise near Euler-angle singularities.
+        camera_to_bracket = np.linalg.inv(frames[camera_name]) @ frames[bracket_name]
+        local_mounts[bracket_name] = (new_camera @ camera_to_bracket if report['arm_type'] == 'piper'
+                                     else np.linalg.inv(wrist) @ frames[bracket_name])
+        local_mounts[camera_name] = np.linalg.inv(frames[bracket_name]) @ frames[camera_name]
+        local_mounts[gripper_name] = gripper_mount
     for name in ('left_arm_base_link', 'right_arm_base_link', 'mast_link', 'mast_camera_link',
-                 'left_gripper_link', 'right_gripper_link', 'left_wrist_camera_link', 'right_wrist_camera_link'):
-        parent = ('mast_link' if name == 'mast_camera_link' else
-                  name.split('_')[0] + '_arm_link_6' if name.endswith('_gripper_link') or name.endswith('_wrist_camera_link') else 'base_link')
-        robot.append(fixed_joint(parent, name, np.linalg.inv(frames[parent]) @ frames[name]))
+                 'left_gripper_link', 'right_gripper_link',
+                 'left_wrist_camera_bracket_link', 'right_wrist_camera_bracket_link',
+                 'left_wrist_camera_link', 'right_wrist_camera_link'):
+        if name == 'mast_camera_link':
+            parent = 'mast_link'
+        elif name.endswith('_wrist_camera_link'):
+            parent = name.split('_')[0] + '_wrist_camera_bracket_link'
+        elif name.endswith(('_gripper_link', '_wrist_camera_bracket_link')):
+            parent = name.split('_')[0] + '_arm_link_6'
+        else:
+            parent = 'base_link'
+        mount = local_mounts[name] if name in local_mounts else np.linalg.inv(frames[parent]) @ frames[name]
+        robot.append(fixed_joint(parent, name, mount))
     # Legacy arm geometries are already carried by their renamed arm links.
     provenance = []
     for source in legacy.findall('link'):
@@ -290,8 +384,9 @@ def frame_report(manifest, context, geometries):
             'base_origin': 'midpoint of the two geometrically registered arm base-frame origins',
             'base_origin_in_source_cad_m': context['midpoint'].tolist(),
             'cad_to_base_m': context['cad_to_base'].tolist(),
-            'camera_frames': 'physical enclosure bounding-box centers; body axes aligned to base at nominal pose; NOT optical frames or calibration',
-            'gripper_frames': 'CAD gripper bounding-box centers; body axes aligned to base at nominal pose; locked, NOT TCP',
+            'camera_frames': ('physical enclosure bounding-box centers; original CAD body axes/mounts retained; NOT optical frames or calibration' if '_x' in manifest['model'] else 'physical enclosure bounding-box centers; raw/reference axes aligned to base; articulated/static wrist +Y aligned to link_6 +Y; NOT optical frames or calibration'),
+            'wrist_camera_bracket_frames': ('CAD bracket bounding-box centers; camera fixed to bracket; original CAD mounts retained without axis alignment' if '_x' in manifest['model'] else 'CAD bracket bounding-box centers; camera fixed to bracket; articulated/static bracket +Y aligned to link_6 +Y; Piper placement preserves source CAD gripper-relative mount'),
+            'gripper_frames': ('CAD gripper bounding-box centers; original CAD mounting orientation retained; locked, NOT TCP' if '_x' in manifest['model'] else 'CAD gripper bounding-box centers; raw/reference axes aligned to base; articulated/static +Y aligned to link_6 +Y; locked, NOT TCP'),
             'world_frame': 'optional identity placeholder, configurable in launch; NOT measured lab extrinsics',
             'components': [{'source_link': c['link'], 'source_product': c['product_name'],
                             'semantic_role': context['roles'].get(c['link']),

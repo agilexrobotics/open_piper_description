@@ -130,7 +130,7 @@ def convert(args):
     if model != ascii_name(model):
         raise ValueError("--name must contain only lowercase ASCII letters, digits and underscores")
     mesh_dir = root_dir / "meshes" / "open_piper" / model
-    urdf_path = root_dir / "urdf" / "open_piper" / f"{model}_static.urdf"
+    urdf_path = root_dir / "urdf" / "open_piper" / f"{model}_raw.urdf"
     manifest_path = root_dir / "config" / "open_piper" / f"{model}_assembly.json"
     if not args.force and (urdf_path.exists() or manifest_path.exists() or mesh_dir.exists()):
         raise FileExistsError(f"Outputs exist for {model}; choose another --name or use --force")
@@ -163,7 +163,7 @@ def convert(args):
     for path in (mesh_dir, urdf_path.parent, manifest_path.parent):
         path.mkdir(parents=True, exist_ok=True)
 
-    robot = ET.Element("robot", {"name": f"{model}_static"})
+    robot = ET.Element("robot", {"name": f"{model}_raw"})
     robot.append(ET.Comment("Exact CAD assembly reference: all joints FIXED, units METRES. "
                            "No inferred mass/inertia or robot articulation. See assembly manifest."))
     ET.SubElement(robot, "link", {"name": "world"})

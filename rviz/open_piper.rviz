@@ -102,6 +102,8 @@ Visualization Manager:
         Value: false
       left_gripper_link:
         Value: false
+      left_wrist_camera_bracket_link:
+        Value: false
       left_wrist_camera_link:
         Value: false
       right_arm_base_link:
@@ -119,6 +121,8 @@ Visualization Manager:
       right_arm_link_6:
         Value: false
       right_gripper_link:
+        Value: false
+      right_wrist_camera_bracket_link:
         Value: false
       right_wrist_camera_link:
         Value: false

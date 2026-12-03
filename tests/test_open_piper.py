@@ -49,6 +49,26 @@ class RotationTests(unittest.TestCase):
                 for a, b in zip(row_a, row_b):
                     self.assertAlmostEqual(a, b, places=9)
 
+class GripperFrameAlignmentTests(unittest.TestCase):
+    def test_aligns_child_y_to_parent_y_without_moving_origin(self):
+        import numpy as np
+        from scipy.spatial.transform import Rotation
+        from open_piper_frames import align_child_y_with_parent_y
+
+        transform = np.eye(4)
+        transform[:3, :3] = Rotation.from_euler('xyz', [0.54, -1.55, 0.47]).as_matrix()
+        transform[:3, 3] = [0.01, -0.02, 0.063]
+        result = align_child_y_with_parent_y(transform, np)
+
+        np.testing.assert_allclose(result[:3, 3], transform[:3, 3], atol=0)
+        np.testing.assert_allclose(result[:3, 1], [0, 1, 0], atol=1e-12)
+        np.testing.assert_allclose(result[:3, :3].T @ result[:3, :3], np.eye(3), atol=1e-12)
+        self.assertAlmostEqual(np.linalg.det(result[:3, :3]), 1.0, places=12)
+        projected_x = transform[:3, 0] - np.array([0, 1, 0]) * transform[1, 0]
+        projected_x /= np.linalg.norm(projected_x)
+        np.testing.assert_allclose(result[:3, 0], projected_x, atol=1e-12)
+
+
 class PrefixedArmTests(unittest.TestCase):
     def test_prefixes_references_and_does_not_mutate_source(self):
         import xml.etree.ElementTree as ET
@@ -166,17 +186,19 @@ class AllConfigurationTests(unittest.TestCase):
             self.skipTest('Batch conversion catalog is not present')
         self.entries = json.loads(path.read_text())['models']
 
-    def test_catalog_and_all_three_model_trees(self):
+    def test_catalog_and_all_four_model_trees(self):
         from convert_open_piper_models import validate_urdf
         self.assertEqual({m['id'] for m in self.entries}, self.EXPECTED)
         for entry in self.entries:
             with self.subTest(model=entry['id']):
-                self.assertEqual(entry['status'], 'reference_and_articulated')
+                self.assertEqual(entry['status'], 'all_models_validated')
                 self.assertFalse(entry['errors'])
-                self.assertEqual(set(entry['models']), {'raw', 'reference', 'articulated'})
+                self.assertEqual(set(entry['models']), {'raw', 'reference', 'articulated', 'static'})
                 for mode, model in entry['models'].items():
                     result = validate_urdf(self.ROOT / model['path'])
                     self.assertEqual(result['movable_joints'], 12 if mode == 'articulated' else 0)
+                    for key in ('links', 'joints', 'movable_joints', 'root_frame'):
+                        self.assertEqual(result[key], model[key], key)
 
     def test_spacing_and_camera_physical_dimensions(self):
         import json
@@ -195,9 +217,18 @@ class AllConfigurationTests(unittest.TestCase):
                 self.assertLess(max(dims), 0.15)
                 self.assertGreater(max(dims), 0.06)
                 self.assertEqual(len(report['joint_positions']), 12)
+                self.assertTrue(all(value == 0 for value in report['joint_positions'].values()))
+                self.assertEqual(len(report['cad_fit_joint_positions']), 12)
+                defaults = (self.ROOT/'config/open_piper'/f'{name}_joint_defaults.yaml').read_text()
+                configured = {line.split(':', 1)[0].strip(): float(line.split(':', 1)[1])
+                              for line in defaults.splitlines()
+                              if '_arm_joint_' in line and ':' in line}
+                self.assertEqual(len(configured), 12)
+                self.assertEqual(set(configured.values()), {0.0})
                 self.assertEqual(len(report['wrist_attachment_assumption']), 4)
                 self.assertEqual({a['parent'] for a in report['wrist_attachment_assumption']},
-                                 {'left_arm_link_6', 'right_arm_link_6'})
+                                 {'left_arm_link_6', 'right_arm_link_6',
+                                  'left_wrist_camera_bracket_link', 'right_wrist_camera_bracket_link'})
 
     def test_all_xacros_equivalent_to_standalone_urdf(self):
         import shutil
@@ -266,17 +297,28 @@ class AllConfigurationTests(unittest.TestCase):
                 raw=ET.parse(self.ROOT/entry['models']['reference']['path']).getroot()
                 articulated=ET.parse(self.ROOT/entry['models']['articulated']['path']).getroot()
                 reference_poses=self.transforms(raw,{})
-                nominal=self.transforms(articulated,report['joint_positions'])
+                nominal=self.transforms(articulated,report['cad_fit_joint_positions'])
                 for link in reference_poses.keys() & nominal.keys():
+                    if report['arm_type'] == 'piper' and link.endswith(('_wrist_camera_bracket_link', '_wrist_camera_link')):
+                        # Piper restores the rigid assembly position using
+                        # its CAD gripper-relative mount.
+                        # Source-relative mesh fit is checked separately below.
+                        continue
+                    if report['arm_type'] == 'piper' and link.endswith('_gripper_link'):
+                        # Accessory orientations are corrected to match J6 +Y;
+                        # their mounting origins must still remain at CAD centers.
+                        for axis in range(3):
+                            self.assertAlmostEqual(reference_poses[link][axis][3], nominal[link][axis][3], places=8, msg=link)
+                        continue
                     error=max(abs(a-b) for row_a,row_b in zip(reference_poses[link],nominal[link]) for a,b in zip(row_a,row_b))
                     self.assertLess(error,1e-8,link)
-                moved_positions=dict(report['joint_positions']);moved_positions['left_arm_joint_2']+=0.4
+                moved_positions=dict(report['cad_fit_joint_positions']);moved_positions['left_arm_joint_2']+=0.4
                 moved=self.transforms(articulated,moved_positions)
-                left_attachments=[a['component'] for a in report['wrist_attachment_assumption'] if a['parent']=='left_arm_link_6']
+                left_attachments=[a['component'] for a in report['wrist_attachment_assumption'] if a['component'].startswith('left_')]
                 for link in left_attachments:
                     difference=sum(abs(moved[link][i][3]-nominal[link][i][3]) for i in range(3))
                     self.assertGreater(difference,0.01,link)
-                right_attachments=[a['component'] for a in report['wrist_attachment_assumption'] if a['parent']=='right_arm_link_6']
+                right_attachments=[a['component'] for a in report['wrist_attachment_assumption'] if a['component'].startswith('right_')]
                 for link in right_attachments:
                     self.assertEqual(moved[link],nominal[link])
 
@@ -300,19 +342,40 @@ class SemanticFrameTests(unittest.TestCase):
     ROOT = AllConfigurationTests.ROOT
     setUp = AllConfigurationTests.setUp
     transforms = staticmethod(AllConfigurationTests.transforms)
+
+    def test_zero_pose_static_matches_zero_angle_articulated_model(self):
+        import json
+        import xml.etree.ElementTree as ET
+        for entry in self.entries:
+            name = entry['id']
+            with self.subTest(model=name):
+                report = json.loads((self.ROOT/'config/open_piper'/f'{name}_kinematics.json').read_text())
+                self.assertEqual(set(report['joint_positions'].values()), {0.0})
+                articulated = ET.parse(self.ROOT/entry['models']['articulated']['path']).getroot()
+                static = ET.parse(self.ROOT/entry['models']['static']['path']).getroot()
+                self.assertTrue(all(j.get('type') == 'fixed' for j in static.findall('joint')))
+                active_poses = self.transforms(articulated, report['joint_positions'])
+                static_poses = self.transforms(static, {})
+                self.assertEqual(active_poses.keys(), static_poses.keys())
+                for link in active_poses:
+                    for active_row, static_row in zip(active_poses[link], static_poses[link]):
+                        for active, frozen in zip(active_row, static_row):
+                            self.assertAlmostEqual(active, frozen, places=12, msg=f'{name}: {link}')
+
     def test_uniform_names_no_cad_frames_and_declared_side_convention(self):
         import json
         import numpy as np
         import xml.etree.ElementTree as ET
         expected_fixed = {'base_link', 'mast_link', 'mast_camera_link'} | {
             f'{side}_{suffix}' for side in ('left', 'right')
-            for suffix in ('arm_base_link', 'gripper_link', 'wrist_camera_link')}
+            for suffix in ('arm_base_link', 'gripper_link', 'wrist_camera_link', 'wrist_camera_bracket_link')}
         expected_art = expected_fixed | {f'{side}_arm_link_{i}' for side in ('left', 'right') for i in range(1, 7)}
         for entry in self.entries:
             name = entry['id']
             with self.subTest(model=name):
                 mapping = json.loads((self.ROOT/'config/open_piper'/f'{name}_frames.json').read_text())
-                self.assertEqual(mapping['frame_schema_version'], 2)
+                from open_piper_frames import FRAME_SCHEMA_VERSION
+                self.assertEqual(mapping['frame_schema_version'], FRAME_SCHEMA_VERSION)
                 rotation = np.array(mapping['cad_to_base_m'])[:3, :3]
                 np.testing.assert_allclose(rotation @ rotation.T, np.eye(3), atol=1e-12)
                 self.assertAlmostEqual(np.linalg.det(rotation), 1.)
@@ -322,10 +385,10 @@ class SemanticFrameTests(unittest.TestCase):
                 for mode, model in entry['models'].items():
                     robot = ET.parse(self.ROOT/model['path']).getroot()
                     links = {n.get('name') for n in robot.findall('link')}
-                    self.assertEqual(links, expected_art if mode=='articulated' else expected_fixed)
+                    self.assertEqual(links, expected_fixed if mode in ('raw', 'reference') else expected_art)
                     self.assertFalse(any('cad_' in n or 'optical' in n or 'tool0' in n or 'flange' in n for n in links))
                     report = json.loads((self.ROOT/'config/open_piper'/f'{name}_kinematics.json').read_text())
-                    poses = self.transforms(robot, report['joint_positions'] if mode=='articulated' else {})
+                    poses = self.transforms(robot, report['cad_fit_joint_positions'] if mode=='articulated' else {})
                     spacing = .612 if '612' in name else .600
                     np.testing.assert_allclose(np.array(poses['left_arm_base_link'])[:3,3], [0,spacing/2,0], atol=1e-10)
                     np.testing.assert_allclose(np.array(poses['right_arm_base_link'])[:3,3], [0,-spacing/2,0], atol=1e-10)
@@ -369,8 +432,15 @@ class SemanticFrameTests(unittest.TestCase):
                 report = json.loads((self.ROOT/'config/open_piper'/f'{name}_kinematics.json').read_text())
                 components = {c['link']: c for c in manifest['components'] if 'mesh' in c}
                 robot = ET.parse(self.ROOT/entry['models']['articulated']['path']).getroot()
-                poses = self.transforms(robot, report['joint_positions'])
+                poses = self.transforms(robot, report['cad_fit_joint_positions'])
+                roles = {component['source_link']: component.get('semantic_role')
+                         for component in mapping['components']}
                 for record in mapping['geometry_mapping']['articulated']:
+                    if report['arm_type'] == 'piper' and ('_cad_gripper' in record['source_link'] or
+                            roles.get(record['source_link'], '').endswith(('_wrist_camera_link', '_wrist_camera_bracket_link'))):
+                        # Wrist accessory orientation is deliberately corrected
+                        # from raw STEP to align its +Y with J6 +Y.
+                        continue
                     source = record['source_link']
                     if source not in components:
                         side, _, role = source.split('_', 2)
@@ -395,13 +465,180 @@ class SemanticFrameTests(unittest.TestCase):
             name = entry['id']
             report = json.loads((self.ROOT/'config/open_piper'/f'{name}_kinematics.json').read_text())
             robot = ET.parse(self.ROOT/entry['models']['articulated']['path']).getroot()
-            poses = self.transforms(robot, report['joint_positions'])
+            poses = self.transforms(robot, report['cad_fit_joint_positions'])
             local_center = np.r_[np.array(report['camera_geometry']['physical_bounds_m']).mean(axis=1), 1.]
             for frame in ('mast_camera_link', 'left_wrist_camera_link', 'right_wrist_camera_link'):
                 with self.subTest(model=name, frame=frame):
                     visual = robot.find(f"link[@name='{frame}']/visual")
                     np.testing.assert_allclose((origin_pose(visual.find('origin'), np) @ local_center)[:3], [0,0,0], atol=3e-10)
-                    np.testing.assert_allclose(np.array(poses[frame])[:3,:3], np.eye(3), atol=3e-10)
+                    if frame == 'mast_camera_link' or report['arm_type'] == 'piper_x':
+                        np.testing.assert_allclose(np.array(poses[frame])[:3,:3], np.eye(3), atol=3e-10)
+                    else:
+                        side = frame.split('_', 1)[0]
+                        np.testing.assert_allclose(np.array(poses[frame])[:3,1],
+                                                   np.array(poses[f'{side}_arm_link_6'])[:3,1], atol=3e-10)
+
+    def test_piper_wrist_accessory_y_axes_match_j6_y_in_articulated_and_static_models(self):
+        import numpy as np
+        import xml.etree.ElementTree as ET
+        for entry in self.entries:
+            if '_x' in entry['id']:
+                continue
+            for mode in ('articulated', 'static'):
+                with self.subTest(model=entry['id'], mode=mode):
+                    robot = ET.parse(self.ROOT / entry['models'][mode]['path']).getroot()
+                    poses = self.transforms(robot, {})
+                    for side in ('left', 'right'):
+                        j6_y = np.array(poses[f'{side}_arm_link_6'])[:3, 1]
+                        for accessory in ('gripper_link', 'wrist_camera_link', 'wrist_camera_bracket_link'):
+                            accessory_y = np.array(poses[f'{side}_{accessory}'])[:3, 1]
+                            np.testing.assert_allclose(accessory_y, j6_y, atol=1e-10)
+
+    def test_camera_brackets_have_independent_frames_and_preserve_rigid_mesh_fit(self):
+        import json
+        import numpy as np
+        import xml.etree.ElementTree as ET
+        from open_piper_frames import origin_pose
+        for entry in self.entries:
+            name = entry['id']
+            mapping = json.loads((self.ROOT/'config/open_piper'/f'{name}_frames.json').read_text())
+            report = json.loads((self.ROOT/'config/open_piper'/f'{name}_kinematics.json').read_text())
+            components = {c['link']: c for c in json.loads(
+                (self.ROOT/'config/open_piper'/f'{name}_assembly.json').read_text())['components']}
+            # Compare actual mesh poses, not just frame axes. The source CAD
+            # camera/bracket relative transform must survive the alignment.
+            reference = ET.parse(self.ROOT/entry['models']['reference']['path']).getroot()
+            reference_poses = self.transforms(reference, {})
+            def mesh_pose(robot, poses, frame):
+                visuals = robot.find(f"link[@name='{frame}']").findall('visual')
+                self.assertEqual(len(visuals), 1, frame)
+                return np.array(poses[frame]) @ origin_pose(visuals[0].find('origin'), np)
+            for side in ('left', 'right'):
+                camera = f'{side}_wrist_camera_link'
+                bracket = f'{side}_wrist_camera_bracket_link'
+                expected_fit = np.linalg.inv(mesh_pose(reference, reference_poses, camera)) @ mesh_pose(reference, reference_poses, bracket)
+                bracket_sources = [c['source_link'] for c in mapping['components'] if c['semantic_role'] == bracket]
+                self.assertEqual(len(bracket_sources), 1)
+                for mode, model in entry['models'].items():
+                    with self.subTest(model=name, mode=mode, side=side):
+                        robot = ET.parse(self.ROOT/model['path']).getroot()
+                        joints = {j.find('child').get('link'): j for j in robot.findall('joint')}
+                        self.assertEqual(joints[camera].get('type'), 'fixed')
+                        self.assertEqual(joints[camera].find('parent').get('link'), bracket)
+                        self.assertEqual(joints[bracket].get('type'), 'fixed')
+                        expected_parent = f'{side}_arm_base_link' if mode in ('raw', 'reference') else f'{side}_arm_link_6'
+                        self.assertEqual(joints[bracket].find('parent').get('link'), expected_parent)
+                        records = [r for r in mapping['geometry_mapping'][mode] if r['source_link'] == bracket_sources[0]]
+                        self.assertEqual(len(records), 1)
+                        self.assertEqual(records[0]['target_link'], bracket)
+                        positions = [{}, report['cad_fit_joint_positions'],
+                                     {f'{side}_arm_joint_{i}': 0.15*i for i in range(1, 7)}] if mode == 'articulated' else [{}]
+                        for q in positions:
+                            poses = self.transforms(robot, q)
+                            actual_fit = np.linalg.inv(mesh_pose(robot, poses, camera)) @ mesh_pose(robot, poses, bracket)
+                            np.testing.assert_allclose(actual_fit, expected_fit, atol=1e-9)
+                        if mode in ('raw', 'reference'):
+                            component = components[bracket_sources[0]]
+                            center = np.r_[np.array(component['world_bounds_m']).mean(axis=0), 1.]
+                            expected_center = np.array(mapping['cad_to_base_m']) @ center
+                            np.testing.assert_allclose(np.array(poses[bracket])[:, 3], expected_center, atol=1e-9)
+
+    def test_piper_wrist_mount_positions_match_cad_gripper_relative_installation(self):
+        import json
+        import numpy as np
+        import xml.etree.ElementTree as ET
+        from open_piper_frames import origin_pose, PIPER_WRIST_MOUNT_POSITION_VERSION
+        for entry in self.entries:
+            name = entry['id']
+            report = json.loads((self.ROOT/'config/open_piper'/f'{name}_kinematics.json').read_text())
+            if report['arm_type'] != 'piper':
+                continue
+            mapping = json.loads((self.ROOT/'config/open_piper'/f'{name}_frames.json').read_text())
+            placement = report['wrist_camera_mount_position']
+            self.assertEqual(placement['version'], PIPER_WRIST_MOUNT_POSITION_VERSION)
+            self.assertEqual(mapping['wrist_camera_mount_position'], placement)
+            reference = ET.parse(self.ROOT/entry['models']['reference']['path']).getroot()
+            cad = {k: np.array(v) for k, v in self.transforms(reference, {}).items()}
+            def mesh_pose(robot, poses, frame):
+                visuals = robot.find(f"link[@name='{frame}']").findall('visual')
+                self.assertEqual(len(visuals), 1)
+                return np.array(poses[frame]) @ origin_pose(visuals[0].find('origin'), np)
+            for mode in ('articulated', 'static'):
+                robot = ET.parse(self.ROOT/entry['models'][mode]['path']).getroot()
+                positions = [{}, report['cad_fit_joint_positions'],
+                             {f'{side}_arm_joint_{i}': 0.1*i for side in ('left', 'right') for i in range(1, 7)}] if mode == 'articulated' else [{}]
+                for q in positions:
+                    poses = {k: np.array(v) for k, v in self.transforms(robot, q).items()}
+                    for side in ('left', 'right'):
+                        gripper = f'{side}_gripper_link'
+                        wrist = f'{side}_arm_link_6'
+                        for suffix in ('wrist_camera_link', 'wrist_camera_bracket_link'):
+                            frame = f'{side}_{suffix}'
+                            with self.subTest(model=name, mode=mode, side=side, accessory=suffix, q=q):
+                                # Complete source mesh-to-mesh installation,
+                                # not just a visually plausible upward offset.
+                                cad_fit = np.linalg.inv(mesh_pose(reference, cad, gripper)) @ mesh_pose(reference, cad, frame)
+                                actual_fit = np.linalg.inv(mesh_pose(robot, poses, gripper)) @ mesh_pose(robot, poses, frame)
+                                np.testing.assert_allclose(actual_fit, cad_fit, atol=1e-9)
+                                cad_frame_fit = np.linalg.inv(cad[gripper]) @ cad[frame]
+                                actual_frame_fit = np.linalg.inv(poses[gripper]) @ poses[frame]
+                                np.testing.assert_allclose(actual_frame_fit, cad_frame_fit, atol=1e-9)
+                                if not q:
+                                    # In the displayed all-zero pose the mount
+                                    # is above the gripper, not on its right.
+                                    self.assertGreater(poses[frame][2, 3] - poses[gripper][2, 3], 0.03)
+                                if q == report['cad_fit_joint_positions']:
+                                    item = placement['arms'][side]
+                                    self.assertEqual(item['reference_frame'], gripper)
+                                    key = 'cad_camera_in_gripper_m' if suffix == 'wrist_camera_link' else 'cad_bracket_in_gripper_m'
+                                    np.testing.assert_allclose(item[key], cad_frame_fit, atol=1e-9)
+                                    if suffix == 'wrist_camera_link':
+                                        actual_delta = poses[wrist][:3, :3].T @ (poses[frame][:3, 3] - cad[frame][:3, 3])
+                                        np.testing.assert_allclose(actual_delta, item['translation_delta_in_j6_m'], atol=1e-9)
+
+    def test_piper_x_restores_original_cad_wrist_mounts_with_bracket_frames(self):
+        import json
+        import numpy as np
+        import xml.etree.ElementTree as ET
+        from open_piper_frames import origin_pose, PIPER_X_WRIST_MOUNT_VERSION
+        for entry in self.entries:
+            name = entry['id']
+            if '_x' not in name:
+                continue
+            report = json.loads((self.ROOT/'config/open_piper'/f'{name}_kinematics.json').read_text())
+            mapping = json.loads((self.ROOT/'config/open_piper'/f'{name}_frames.json').read_text())
+            restoration = report['wrist_accessory_mount_restoration']
+            self.assertEqual(restoration['version'], PIPER_X_WRIST_MOUNT_VERSION)
+            self.assertEqual(mapping['wrist_accessory_mount_restoration'], restoration)
+            self.assertNotIn('wrist_camera_mount_position', report)
+            reference = ET.parse(self.ROOT/entry['models']['reference']['path']).getroot()
+            cad = {k: np.array(v) for k, v in self.transforms(reference, {}).items()}
+            articulated = ET.parse(self.ROOT/entry['models']['articulated']['path']).getroot()
+            fitted = {k: np.array(v) for k, v in self.transforms(articulated, report['cad_fit_joint_positions']).items()}
+            def mesh_pose(robot, poses, frame):
+                visual = robot.find(f"link[@name='{frame}']/visual")
+                return np.array(poses[frame]) @ origin_pose(visual.find('origin'), np)
+            for mode in ('articulated', 'static'):
+                robot = ET.parse(self.ROOT/entry['models'][mode]['path']).getroot()
+                positions = [{}, report['cad_fit_joint_positions'],
+                             {f'{side}_arm_joint_{i}': 0.12*i for side in ('left', 'right') for i in range(1, 7)}] if mode == 'articulated' else [{}]
+                for q in positions:
+                    poses = {k: np.array(v) for k, v in self.transforms(robot, q).items()}
+                    for side in ('left', 'right'):
+                        wrist = f'{side}_arm_link_6'
+                        for suffix in ('gripper_link', 'wrist_camera_link', 'wrist_camera_bracket_link'):
+                            frame = f'{side}_{suffix}'
+                            with self.subTest(model=name, mode=mode, q=q, frame=frame):
+                                # Original J6-relative frame and complete mesh
+                                # installation, both position and orientation.
+                                expected = np.linalg.inv(fitted[wrist]) @ cad[frame]
+                                actual = np.linalg.inv(poses[wrist]) @ poses[frame]
+                                np.testing.assert_allclose(actual, expected, atol=1e-9)
+                                expected_mesh = np.linalg.inv(fitted[wrist]) @ mesh_pose(reference, cad, frame)
+                                actual_mesh = np.linalg.inv(poses[wrist]) @ mesh_pose(robot, poses, frame)
+                                np.testing.assert_allclose(actual_mesh, expected_mesh, atol=1e-9)
+                                if q == report['cad_fit_joint_positions']:
+                                    np.testing.assert_allclose(poses[frame], cad[frame], atol=1e-9)
 
     def test_original_joint_axes_limits_and_inertias_unchanged(self):
         import json

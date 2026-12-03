@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import signal
 import subprocess
+import sys
 import time
 import xml.etree.ElementTree as ET
 
@@ -35,7 +36,8 @@ def main():
     catalog = json.loads((share/'config/open_piper/models.json').read_text())
     results = []
     cases = [(m['id'], 'articulated', False) for m in catalog['models']]
-    cases += [(name, mode, False) for name in ('open_piper612_dabai', 'open_piper_x612_d435') for mode in ('reference', 'raw')]
+    cases += [(name, mode, False) for name in ('open_piper612_dabai', 'open_piper_x612_d435')
+              for mode in ('reference', 'raw', 'static')]
     cases += [('open_piper_x612_dabai', 'articulated', True)]
     if args.configuration:
         known = {m['id'] for m in catalog['models']}
@@ -44,7 +46,7 @@ def main():
         cases = [case for case in cases if case[0] == args.configuration]
     for index, (name, mode, with_world) in enumerate(cases):
         expected = json.loads((share/f'config/open_piper/{name}_kinematics.json').read_text())['joint_positions']
-        suffix = {'raw':'static','reference':'reference','articulated':'articulated'}[mode]
+        suffix = {'raw':'raw','reference':'reference','static':'static','articulated':'articulated'}[mode]
         robot = ET.parse(share/f'urdf/open_piper/{name}_{suffix}.urdf').getroot()
         fixed = {j.find('child').get('link') for j in robot.findall('joint') if j.get('type') == 'fixed'}
         if with_world:
@@ -97,6 +99,22 @@ def main():
                 assert fixed == received['fixed'], (name, 'extra static TF', received['fixed']-fixed)
                 assert moving == received['moving'], (name, 'extra moving TF', received['moving']-moving)
                 assert not any('cad_' in frame for frame in received['fixed']|received['moving'])
+                import numpy as np
+                from scipy.spatial.transform import Rotation
+                sys.path.insert(0, str(share/'scripts'))
+                from open_piper_frames import origin_pose
+                for joint in robot.findall('joint'):
+                    if joint.get('type') != 'fixed':
+                        continue
+                    child = joint.find('child').get('link')
+                    transform = received['static_messages'][child]
+                    assert transform.header.frame_id == joint.find('parent').get('link'), (name, child)
+                    actual = np.eye(4)
+                    t = transform.transform.translation
+                    q = transform.transform.rotation
+                    actual[:3, 3] = [t.x, t.y, t.z]
+                    actual[:3, :3] = Rotation.from_quat([q.x, q.y, q.z, q.w]).as_matrix()
+                    np.testing.assert_allclose(actual, origin_pose(joint.find('origin'), np), atol=1e-9)
                 if with_world:
                     transform = received['static_messages']['base_link']
                     assert transform.header.frame_id=='world'

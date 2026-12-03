@@ -61,22 +61,22 @@
       ],
       "wrist_pose_cad_m": [
         [
-          -0.9999999999997443,
-          -7.148103983690222e-07,
-          -4.905897356600778e-10,
-          0.2986782698461305
+          -0.9999999999997448,
+          -7.148068203197111e-07,
+          -5.060753514752355e-10,
+          0.2986782698479073
         ],
         [
-          7.11372122521833e-07,
-          -0.9952567148042842,
-          0.09728346024107529,
-          0.2107442877518265
+          7.113670549498903e-07,
+          -0.9952567148042161,
+          0.09728346024177612,
+          0.2107442877514581
         ],
         [
-          -7.00274916982711e-08,
-          0.09728346024105002,
-          0.9952567148045386,
-          0.1058790203328884
+          -7.00425557768786e-08,
+          0.09728346024175089,
+          0.9952567148044703,
+          0.10587902032960717
         ],
         [
           0.0,
@@ -121,10 +121,18 @@
         "geometry_identical": false
       },
       "ik": {
-        "position_error_m": 4.337928035602527e-05,
-        "normal_angle_error_rad": 0.00047540396862452114,
-        "flange_roll": "NOT inferred; joint6 initial value is 0 and CAD attachments retain their relative rotation",
+        "position_error_m": 4.337928042451928e-05,
+        "normal_angle_error_rad": 0.00047540396745685833,
+        "flange_roll": "NOT inferred; joint6 initial value is 0; accessory orientations are not hardware-calibrated",
         "target_frame_assumption": "CAD flange origin and normal used as geometric wrist target; manufacturer NOT verified"
+      },
+      "cad_fit_joint_positions": {
+        "joint1": -7.079694453379851e-06,
+        "joint2": 0.015949226636029202,
+        "joint3": -8.951275526487308e-10,
+        "joint4": -0.02629479281292799,
+        "joint5": -7.012619744704658e-06,
+        "joint6": 0.0
       },
       "wrist_frame_identification": {
         "method": "separately named CAD flange definition frame"
@@ -213,22 +221,22 @@
       ],
       "wrist_pose_cad_m": [
         [
-          -0.9999999999997445,
-          -7.148071634835947e-07,
-          -5.042614780646007e-10,
-          -0.3013217301522513
+          -0.9999999999997442,
+          -7.148092019377258e-07,
+          -4.942670111007808e-10,
+          -0.30132173015322244
         ],
         [
-          7.113675729461989e-07,
-          -0.9952567148045874,
-          0.09728346023797661,
-          0.21074428775099502
+          7.113705740272026e-07,
+          -0.9952567148039098,
+          0.09728346024490872,
+          0.21074428775218892
         ],
         [
-          -7.004078388863987e-08,
-          0.09728346023795138,
-          0.9952567148048418,
-          0.1058790203291361
+          -7.003103514110893e-08,
+          0.09728346024488348,
+          0.9952567148041639,
+          0.10587902033248467
         ],
         [
           0.0,
@@ -273,10 +281,18 @@
         "geometry_identical": false
       },
       "ik": {
-        "position_error_m": 4.337928002805474e-05,
-        "normal_angle_error_rad": 0.00047540397095984676,
-        "flange_roll": "NOT inferred; joint6 initial value is 0 and CAD attachments retain their relative rotation",
+        "position_error_m": 4.3379280768927855e-05,
+        "normal_angle_error_rad": 0.0004754039648880001,
+        "flange_roll": "NOT inferred; joint6 initial value is 0; accessory orientations are not hardware-calibrated",
         "target_frame_assumption": "CAD flange origin and normal used as geometric wrist target; manufacturer NOT verified"
+      },
+      "cad_fit_joint_positions": {
+        "joint1": -7.079718934364399e-06,
+        "joint2": 0.015949226670471914,
+        "joint3": -8.95125387599801e-10,
+        "joint4": -0.02629479285052042,
+        "joint5": -7.012655917907038e-06,
+        "joint6": 0.0
       },
       "wrist_frame_identification": {
         "method": "separately named CAD flange definition frame"
@@ -311,20 +327,36 @@
     }
   ],
   "joint_positions": {
-    "left_arm_joint_1": -7.079731233042742e-06,
-    "left_arm_joint_2": 0.015949226674807936,
-    "left_arm_joint_3": -8.951592753298364e-10,
-    "left_arm_joint_4": -0.026294792850970878,
-    "left_arm_joint_5": -7.012671835527437e-06,
+    "left_arm_joint_1": 0.0,
+    "left_arm_joint_2": 0.0,
+    "left_arm_joint_3": 0.0,
+    "left_arm_joint_4": 0.0,
+    "left_arm_joint_5": 0.0,
     "left_arm_joint_6": 0.0,
-    "right_arm_joint_1": -7.0796979811184384e-06,
-    "right_arm_joint_2": 0.015949226629983247,
-    "right_arm_joint_3": -8.952074890318703e-10,
-    "right_arm_joint_4": -0.026294792802984492,
-    "right_arm_joint_5": -7.0126250695863134e-06,
+    "right_arm_joint_1": 0.0,
+    "right_arm_joint_2": 0.0,
+    "right_arm_joint_3": 0.0,
+    "right_arm_joint_4": 0.0,
+    "right_arm_joint_5": 0.0,
     "right_arm_joint_6": 0.0
   },
+  "cad_fit_joint_positions": {
+    "left_arm_joint_1": -7.079694453379851e-06,
+    "left_arm_joint_2": 0.015949226636029202,
+    "left_arm_joint_3": -8.951275526487308e-10,
+    "left_arm_joint_4": -0.02629479281292799,
+    "left_arm_joint_5": -7.012619744704658e-06,
+    "left_arm_joint_6": 0.0,
+    "right_arm_joint_1": -7.079718934364399e-06,
+    "right_arm_joint_2": 0.015949226670471914,
+    "right_arm_joint_3": -8.95125387599801e-10,
+    "right_arm_joint_4": -0.02629479285052042,
+    "right_arm_joint_5": -7.012655917907038e-06,
+    "right_arm_joint_6": 0.0
+  },
+  "joint_zero_definition": "Source Piper URDF joint coordinates; display defaults are zero and are NOT hardware calibration",
   "grippers": "locked CAD meshes; no inferred finger joints",
+  "wrist_accessory_frame_alignment": "Piper X: original CAD gripper/camera/bracket mounts restored, no axis alignment; J6 and zero joint coordinates unchanged",
   "camera_geometry": {
     "camera_type": "d435",
     "physical_regions": [
@@ -356,46 +388,51 @@
     "original_triangles": 16841
   },
   "camera_body_mesh": "meshes/open_piper/open_piper_x600_d435/shape_012_intelrealsense_d435_body.stl",
-  "camera_frames": "physical enclosure bounding-box centers; body axes aligned to base at nominal pose; NOT optical frames or calibration",
+  "camera_frames": "physical enclosure bounding-box centers; original CAD body axes/mounts retained; NOT optical frames or calibration",
   "wrist_attachment_assumption": [
     {
       "component": "right_wrist_camera_link",
-      "parent": "right_arm_link_6",
+      "parent": "right_wrist_camera_bracket_link",
       "physical_center_distance_m": 0.08818213247019835,
       "source_component": "cad_16_intelrealsense_d435"
     },
     {
       "component": "left_wrist_camera_link",
-      "parent": "left_arm_link_6",
+      "parent": "left_wrist_camera_bracket_link",
       "physical_center_distance_m": 0.08835764966155396,
       "source_component": "cad_17_intelrealsense_d435"
     },
     {
-      "component": "right_arm_link_6",
+      "component": "right_wrist_camera_bracket_link",
       "parent": "right_arm_link_6",
       "physical_center_distance_m": 0.059725818893671546,
       "source_component": "cad_02_m_d088_180006_a"
     },
     {
-      "component": "left_arm_link_6",
+      "component": "left_wrist_camera_bracket_link",
       "parent": "left_arm_link_6",
       "physical_center_distance_m": 0.05995471609768367,
       "source_component": "cad_03_m_d088_180006_a"
     }
   ],
   "new_fixed_parts_inertias": "not provided; original arm inertias retained without revalidation",
+  "wrist_accessory_mount_restoration": {
+    "version": 1,
+    "source": "original STEP/CAD gripper, wrist-camera and bracket installation transforms",
+    "method": "retain original CAD mounts without Y-axis alignment; independent bracket TF retained; arm joints stay at zero"
+  },
   "legacy_joint_positions": {
-    "right_joint1": -7.079731233042742e-06,
-    "right_joint2": 0.015949226674807936,
-    "right_joint3": -8.951592753298364e-10,
-    "right_joint4": -0.026294792850970878,
-    "right_joint5": -7.012671835527437e-06,
+    "right_joint1": 0.0,
+    "right_joint2": 0.0,
+    "right_joint3": 0.0,
+    "right_joint4": 0.0,
+    "right_joint5": 0.0,
     "right_joint6": 0.0,
-    "left_joint1": -7.0796979811184384e-06,
-    "left_joint2": 0.015949226629983247,
-    "left_joint3": -8.952074890318703e-10,
-    "left_joint4": -0.026294792802984492,
-    "left_joint5": -7.0126250695863134e-06,
+    "left_joint1": 0.0,
+    "left_joint2": 0.0,
+    "left_joint3": 0.0,
+    "left_joint4": 0.0,
+    "left_joint5": 0.0,
     "left_joint6": 0.0
   },
   "legacy_cad_to_ros_m": [
@@ -424,7 +461,7 @@
       1.0
     ]
   ],
-  "frame_schema_version": 2,
+  "frame_schema_version": 3,
   "cad_to_base_m": [
     [
       0.0,
@@ -450,5 +487,6 @@
       0.0,
       1.0
     ]
-  ]
+  ],
+  "wrist_camera_bracket_frames": "CAD bracket bounding-box centers; camera fixed to bracket; original CAD mounts retained without axis alignment"
 }

@@ -1,24 +1,24 @@
 {
   "schema_version": 1,
   "source_directory": "/home/shvei/Open Piper",
-  "description": "CAD references and non-calibrated 12-axis visualization prototypes",
+  "description": "CAD references, zero-pose static models, and non-calibrated 12-axis visualization prototypes",
   "models": [
     {
       "id": "open_piper600_d435",
       "source_file": "Open Piper600-D435.STEP",
       "models": {
         "raw": {
-          "links": 9,
-          "joints": 8,
+          "links": 11,
+          "joints": 10,
           "movable_joints": 0,
-          "path": "urdf/open_piper/open_piper600_d435_static.urdf",
+          "path": "urdf/open_piper/open_piper600_d435_raw.urdf",
           "root_frame": "base_link",
           "tree_and_mesh_validation": "passed",
           "check_urdf": "passed"
         },
         "reference": {
-          "links": 9,
-          "joints": 8,
+          "links": 11,
+          "joints": 10,
           "movable_joints": 0,
           "path": "urdf/open_piper/open_piper600_d435_reference.urdf",
           "root_frame": "base_link",
@@ -26,45 +26,55 @@
           "check_urdf": "passed"
         },
         "articulated": {
-          "links": 21,
-          "joints": 20,
+          "links": 23,
+          "joints": 22,
           "movable_joints": 12,
           "path": "urdf/open_piper/open_piper600_d435_articulated.urdf",
           "root_frame": "base_link",
           "tree_and_mesh_validation": "passed",
           "xacro_validation": "passed",
           "check_urdf": "passed"
+        },
+        "static": {
+          "links": 23,
+          "joints": 22,
+          "movable_joints": 0,
+          "path": "urdf/open_piper/open_piper600_d435_static.urdf",
+          "root_frame": "base_link",
+          "tree_and_mesh_validation": "passed",
+          "check_urdf": "passed"
         }
       },
       "errors": [],
       "previews": [
         "img/open_piper600_d435_reference.png",
-        "img/open_piper600_d435_articulated.png"
+        "img/open_piper600_d435_articulated.png",
+        "img/open_piper600_d435_static.png"
       ],
       "source_sha256": "d74ba43e911eb191b6af03e5244d68b152a677bdea55c0aa16300314e4d57e87",
       "removed_nul_prefix_bytes": 62326126,
       "cad_components": 14,
       "shared_raw_meshes": 8,
-      "frame_schema_version": 2,
-      "status": "reference_and_articulated",
-      "elapsed_seconds": 5.76
+      "frame_schema_version": 3,
+      "status": "all_models_validated",
+      "elapsed_seconds": 0.24
     },
     {
       "id": "open_piper600_dabai",
       "source_file": "Open Piper600-Dabai.STEP",
       "models": {
         "raw": {
-          "links": 9,
-          "joints": 8,
+          "links": 11,
+          "joints": 10,
           "movable_joints": 0,
-          "path": "urdf/open_piper/open_piper600_dabai_static.urdf",
+          "path": "urdf/open_piper/open_piper600_dabai_raw.urdf",
           "root_frame": "base_link",
           "tree_and_mesh_validation": "passed",
           "check_urdf": "passed"
         },
         "reference": {
-          "links": 9,
-          "joints": 8,
+          "links": 11,
+          "joints": 10,
           "movable_joints": 0,
           "path": "urdf/open_piper/open_piper600_dabai_reference.urdf",
           "root_frame": "base_link",
@@ -72,45 +82,55 @@
           "check_urdf": "passed"
         },
         "articulated": {
-          "links": 21,
-          "joints": 20,
+          "links": 23,
+          "joints": 22,
           "movable_joints": 12,
           "path": "urdf/open_piper/open_piper600_dabai_articulated.urdf",
           "root_frame": "base_link",
           "tree_and_mesh_validation": "passed",
           "xacro_validation": "passed",
           "check_urdf": "passed"
+        },
+        "static": {
+          "links": 23,
+          "joints": 22,
+          "movable_joints": 0,
+          "path": "urdf/open_piper/open_piper600_dabai_static.urdf",
+          "root_frame": "base_link",
+          "tree_and_mesh_validation": "passed",
+          "check_urdf": "passed"
         }
       },
       "errors": [],
       "previews": [
         "img/open_piper600_dabai_reference.png",
-        "img/open_piper600_dabai_articulated.png"
+        "img/open_piper600_dabai_articulated.png",
+        "img/open_piper600_dabai_static.png"
       ],
       "source_sha256": "450442067c08ad5dc9155993bcbd7aa268a27cdaef1c335534bab79b8db3eedd",
       "removed_nul_prefix_bytes": 28426106,
       "cad_components": 14,
       "shared_raw_meshes": 8,
-      "frame_schema_version": 2,
-      "status": "reference_and_articulated",
-      "elapsed_seconds": 5.22
+      "frame_schema_version": 3,
+      "status": "all_models_validated",
+      "elapsed_seconds": 0.2
     },
     {
       "id": "open_piper612_d435",
       "source_file": "Open Piper612-D435.STEP",
       "models": {
         "raw": {
-          "links": 9,
-          "joints": 8,
+          "links": 11,
+          "joints": 10,
           "movable_joints": 0,
-          "path": "urdf/open_piper/open_piper612_d435_static.urdf",
+          "path": "urdf/open_piper/open_piper612_d435_raw.urdf",
           "root_frame": "base_link",
           "tree_and_mesh_validation": "passed",
           "check_urdf": "passed"
         },
         "reference": {
-          "links": 9,
-          "joints": 8,
+          "links": 11,
+          "joints": 10,
           "movable_joints": 0,
           "path": "urdf/open_piper/open_piper612_d435_reference.urdf",
           "root_frame": "base_link",
@@ -118,45 +138,55 @@
           "check_urdf": "passed"
         },
         "articulated": {
-          "links": 21,
-          "joints": 20,
+          "links": 23,
+          "joints": 22,
           "movable_joints": 12,
           "path": "urdf/open_piper/open_piper612_d435_articulated.urdf",
           "root_frame": "base_link",
           "tree_and_mesh_validation": "passed",
           "xacro_validation": "passed",
           "check_urdf": "passed"
+        },
+        "static": {
+          "links": 23,
+          "joints": 22,
+          "movable_joints": 0,
+          "path": "urdf/open_piper/open_piper612_d435_static.urdf",
+          "root_frame": "base_link",
+          "tree_and_mesh_validation": "passed",
+          "check_urdf": "passed"
         }
       },
       "errors": [],
       "previews": [
         "img/open_piper612_d435_reference.png",
-        "img/open_piper612_d435_articulated.png"
+        "img/open_piper612_d435_articulated.png",
+        "img/open_piper612_d435_static.png"
       ],
       "source_sha256": "8405da44008aa2e895f94b1b7011d74289aa33883d6544b6d8846f248d756d62",
       "removed_nul_prefix_bytes": 27898030,
       "cad_components": 14,
       "shared_raw_meshes": 8,
-      "frame_schema_version": 2,
-      "status": "reference_and_articulated",
-      "elapsed_seconds": 5.32
+      "frame_schema_version": 3,
+      "status": "all_models_validated",
+      "elapsed_seconds": 0.19
     },
     {
       "id": "open_piper612_dabai",
       "source_file": "Open Piper612-Dabai.STEP",
       "models": {
         "raw": {
-          "links": 9,
-          "joints": 8,
+          "links": 11,
+          "joints": 10,
           "movable_joints": 0,
-          "path": "urdf/open_piper/open_piper612_dabai_static.urdf",
+          "path": "urdf/open_piper/open_piper612_dabai_raw.urdf",
           "root_frame": "base_link",
           "tree_and_mesh_validation": "passed",
           "check_urdf": "passed"
         },
         "reference": {
-          "links": 9,
-          "joints": 8,
+          "links": 11,
+          "joints": 10,
           "movable_joints": 0,
           "path": "urdf/open_piper/open_piper612_dabai_reference.urdf",
           "root_frame": "base_link",
@@ -164,45 +194,55 @@
           "check_urdf": "passed"
         },
         "articulated": {
-          "links": 21,
-          "joints": 20,
+          "links": 23,
+          "joints": 22,
           "movable_joints": 12,
           "path": "urdf/open_piper/open_piper612_dabai_articulated.urdf",
           "root_frame": "base_link",
           "tree_and_mesh_validation": "passed",
           "xacro_validation": "passed",
           "check_urdf": "passed"
+        },
+        "static": {
+          "links": 23,
+          "joints": 22,
+          "movable_joints": 0,
+          "path": "urdf/open_piper/open_piper612_dabai_static.urdf",
+          "root_frame": "base_link",
+          "tree_and_mesh_validation": "passed",
+          "check_urdf": "passed"
         }
       },
       "errors": [],
       "previews": [
         "img/open_piper612_dabai_reference.png",
-        "img/open_piper612_dabai_articulated.png"
+        "img/open_piper612_dabai_articulated.png",
+        "img/open_piper612_dabai_static.png"
       ],
       "source_sha256": "550f99f2cefe779a56305f0626a977c6411dace45cb11d87c2efc50b2b507c84",
       "removed_nul_prefix_bytes": 28390474,
       "cad_components": 14,
       "shared_raw_meshes": 8,
-      "frame_schema_version": 2,
-      "status": "reference_and_articulated",
-      "elapsed_seconds": 5.4
+      "frame_schema_version": 3,
+      "status": "all_models_validated",
+      "elapsed_seconds": 0.19
     },
     {
       "id": "open_piper_x600_d435",
       "source_file": "Open Piper-x600-D435.STEP",
       "models": {
         "raw": {
-          "links": 9,
-          "joints": 8,
+          "links": 11,
+          "joints": 10,
           "movable_joints": 0,
-          "path": "urdf/open_piper/open_piper_x600_d435_static.urdf",
+          "path": "urdf/open_piper/open_piper_x600_d435_raw.urdf",
           "root_frame": "base_link",
           "tree_and_mesh_validation": "passed",
           "check_urdf": "passed"
         },
         "reference": {
-          "links": 9,
-          "joints": 8,
+          "links": 11,
+          "joints": 10,
           "movable_joints": 0,
           "path": "urdf/open_piper/open_piper_x600_d435_reference.urdf",
           "root_frame": "base_link",
@@ -210,45 +250,55 @@
           "check_urdf": "passed"
         },
         "articulated": {
-          "links": 21,
-          "joints": 20,
+          "links": 23,
+          "joints": 22,
           "movable_joints": 12,
           "path": "urdf/open_piper/open_piper_x600_d435_articulated.urdf",
           "root_frame": "base_link",
           "tree_and_mesh_validation": "passed",
           "xacro_validation": "passed",
           "check_urdf": "passed"
+        },
+        "static": {
+          "links": 23,
+          "joints": 22,
+          "movable_joints": 0,
+          "path": "urdf/open_piper/open_piper_x600_d435_static.urdf",
+          "root_frame": "base_link",
+          "tree_and_mesh_validation": "passed",
+          "check_urdf": "passed"
         }
       },
       "errors": [],
       "previews": [
         "img/open_piper_x600_d435_reference.png",
-        "img/open_piper_x600_d435_articulated.png"
+        "img/open_piper_x600_d435_articulated.png",
+        "img/open_piper_x600_d435_static.png"
       ],
       "source_sha256": "87baad6ecdbff9072eb33986b3c80110ce375c0bd009cf4335ea478b52aa04bc",
       "removed_nul_prefix_bytes": 0,
       "cad_components": 18,
       "shared_raw_meshes": 9,
-      "frame_schema_version": 2,
-      "status": "reference_and_articulated",
-      "elapsed_seconds": 5.87
+      "frame_schema_version": 3,
+      "status": "all_models_validated",
+      "elapsed_seconds": 0.23
     },
     {
       "id": "open_piper_x600_dabai",
       "source_file": "Open Piper-X600-Dabai.STEP",
       "models": {
         "raw": {
-          "links": 9,
-          "joints": 8,
+          "links": 11,
+          "joints": 10,
           "movable_joints": 0,
-          "path": "urdf/open_piper/open_piper_x600_dabai_static.urdf",
+          "path": "urdf/open_piper/open_piper_x600_dabai_raw.urdf",
           "root_frame": "base_link",
           "tree_and_mesh_validation": "passed",
           "check_urdf": "passed"
         },
         "reference": {
-          "links": 9,
-          "joints": 8,
+          "links": 11,
+          "joints": 10,
           "movable_joints": 0,
           "path": "urdf/open_piper/open_piper_x600_dabai_reference.urdf",
           "root_frame": "base_link",
@@ -256,45 +306,55 @@
           "check_urdf": "passed"
         },
         "articulated": {
-          "links": 21,
-          "joints": 20,
+          "links": 23,
+          "joints": 22,
           "movable_joints": 12,
           "path": "urdf/open_piper/open_piper_x600_dabai_articulated.urdf",
           "root_frame": "base_link",
           "tree_and_mesh_validation": "passed",
           "xacro_validation": "passed",
           "check_urdf": "passed"
+        },
+        "static": {
+          "links": 23,
+          "joints": 22,
+          "movable_joints": 0,
+          "path": "urdf/open_piper/open_piper_x600_dabai_static.urdf",
+          "root_frame": "base_link",
+          "tree_and_mesh_validation": "passed",
+          "check_urdf": "passed"
         }
       },
       "errors": [],
       "previews": [
         "img/open_piper_x600_dabai_reference.png",
-        "img/open_piper_x600_dabai_articulated.png"
+        "img/open_piper_x600_dabai_articulated.png",
+        "img/open_piper_x600_dabai_static.png"
       ],
       "source_sha256": "b09b4b70531906b421b72e6fd0dbf733db16aed381502fe51c7c608e6e70746e",
       "removed_nul_prefix_bytes": 62819511,
       "cad_components": 18,
       "shared_raw_meshes": 9,
-      "frame_schema_version": 2,
-      "status": "reference_and_articulated",
-      "elapsed_seconds": 5.81
+      "frame_schema_version": 3,
+      "status": "all_models_validated",
+      "elapsed_seconds": 0.29
     },
     {
       "id": "open_piper_x612_d435",
       "source_file": "Open Piper-x612-D435.STEP",
       "models": {
         "raw": {
-          "links": 9,
-          "joints": 8,
+          "links": 11,
+          "joints": 10,
           "movable_joints": 0,
-          "path": "urdf/open_piper/open_piper_x612_d435_static.urdf",
+          "path": "urdf/open_piper/open_piper_x612_d435_raw.urdf",
           "root_frame": "base_link",
           "tree_and_mesh_validation": "passed",
           "check_urdf": "passed"
         },
         "reference": {
-          "links": 9,
-          "joints": 8,
+          "links": 11,
+          "joints": 10,
           "movable_joints": 0,
           "path": "urdf/open_piper/open_piper_x612_d435_reference.urdf",
           "root_frame": "base_link",
@@ -302,45 +362,55 @@
           "check_urdf": "passed"
         },
         "articulated": {
-          "links": 21,
-          "joints": 20,
+          "links": 23,
+          "joints": 22,
           "movable_joints": 12,
           "path": "urdf/open_piper/open_piper_x612_d435_articulated.urdf",
           "root_frame": "base_link",
           "tree_and_mesh_validation": "passed",
           "xacro_validation": "passed",
           "check_urdf": "passed"
+        },
+        "static": {
+          "links": 23,
+          "joints": 22,
+          "movable_joints": 0,
+          "path": "urdf/open_piper/open_piper_x612_d435_static.urdf",
+          "root_frame": "base_link",
+          "tree_and_mesh_validation": "passed",
+          "check_urdf": "passed"
         }
       },
       "errors": [],
       "previews": [
         "img/open_piper_x612_d435_reference.png",
-        "img/open_piper_x612_d435_articulated.png"
+        "img/open_piper_x612_d435_articulated.png",
+        "img/open_piper_x612_d435_static.png"
       ],
       "source_sha256": "729790de675f0a8ec3154e377988033b38c5f0a2d279472e6e2cb883cf3e35a3",
       "removed_nul_prefix_bytes": 62369229,
       "cad_components": 18,
       "shared_raw_meshes": 9,
-      "frame_schema_version": 2,
-      "status": "reference_and_articulated",
-      "elapsed_seconds": 5.81
+      "frame_schema_version": 3,
+      "status": "all_models_validated",
+      "elapsed_seconds": 0.29
     },
     {
       "id": "open_piper_x612_dabai",
       "source_file": "Open Piper-X612-Dabai.STEP",
       "models": {
         "raw": {
-          "links": 9,
-          "joints": 8,
+          "links": 11,
+          "joints": 10,
           "movable_joints": 0,
-          "path": "urdf/open_piper/open_piper_x612_dabai_static.urdf",
+          "path": "urdf/open_piper/open_piper_x612_dabai_raw.urdf",
           "root_frame": "base_link",
           "tree_and_mesh_validation": "passed",
           "check_urdf": "passed"
         },
         "reference": {
-          "links": 9,
-          "joints": 8,
+          "links": 11,
+          "joints": 10,
           "movable_joints": 0,
           "path": "urdf/open_piper/open_piper_x612_dabai_reference.urdf",
           "root_frame": "base_link",
@@ -348,28 +418,38 @@
           "check_urdf": "passed"
         },
         "articulated": {
-          "links": 21,
-          "joints": 20,
+          "links": 23,
+          "joints": 22,
           "movable_joints": 12,
           "path": "urdf/open_piper/open_piper_x612_dabai_articulated.urdf",
           "root_frame": "base_link",
           "tree_and_mesh_validation": "passed",
           "xacro_validation": "passed",
           "check_urdf": "passed"
+        },
+        "static": {
+          "links": 23,
+          "joints": 22,
+          "movable_joints": 0,
+          "path": "urdf/open_piper/open_piper_x612_dabai_static.urdf",
+          "root_frame": "base_link",
+          "tree_and_mesh_validation": "passed",
+          "check_urdf": "passed"
         }
       },
       "errors": [],
       "previews": [
         "img/open_piper_x612_dabai_reference.png",
-        "img/open_piper_x612_dabai_articulated.png"
+        "img/open_piper_x612_dabai_articulated.png",
+        "img/open_piper_x612_dabai_static.png"
       ],
       "source_sha256": "4a05feac3154ed29402d924a6f75b24ac01f390857fa502a4058107a67617552",
       "removed_nul_prefix_bytes": 62789839,
       "cad_components": 18,
       "shared_raw_meshes": 9,
-      "frame_schema_version": 2,
-      "status": "reference_and_articulated",
-      "elapsed_seconds": 5.89
+      "frame_schema_version": 3,
+      "status": "all_models_validated",
+      "elapsed_seconds": 0.3
     }
   ]
 }

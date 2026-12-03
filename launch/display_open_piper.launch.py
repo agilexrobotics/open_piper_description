@@ -20,7 +20,7 @@ def setup(context):
     use_gui = LaunchConfiguration("use_gui").perform(context).lower() in ("true", "1", "yes")
     if not re.fullmatch(r"[a-z0-9_]+", configuration):
         raise ValueError("configuration must be a generated ASCII model identifier")
-    suffix = {"reference": "reference.urdf", "raw": "static.urdf",
+    suffix = {"reference": "reference.urdf", "raw": "raw.urdf", "static": "static.urdf",
               "articulated": "articulated.urdf.xacro"}[mode]
     model = package / "urdf" / "open_piper" / f"{configuration}_{suffix}"
     if not model.exists():
@@ -53,6 +53,8 @@ def setup(context):
                             output="screen", parameters=[str(defaults)]))
     if mode == "raw":
         actions.append(LogInfo(msg="Raw CAD field-of-view geometry is preserved; semantic base_link axes are used."))
+    if mode == "static":
+        actions.append(LogInfo(msg="All-fixed model frozen at the source Piper URDF zero-joint pose."))
     if with_rviz:
         actions.append(Node(package="rviz2", executable="rviz2", output="screen", arguments=["-d", rviz]))
     return actions
@@ -65,7 +67,8 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument("configuration", default_value="open_piper_x600_d435",
                               choices=configurations, description="Converted STEP assembly configuration"),
-        DeclareLaunchArgument("mode", default_value="reference", choices=["reference", "articulated", "raw"]),
+        DeclareLaunchArgument("mode", default_value="articulated",
+                              choices=["reference", "articulated", "raw", "static"]),
         DeclareLaunchArgument("with_world", default_value="false", choices=["true", "false"],
                               description="Add external world frame; identity is a placeholder, not calibration"),
         DeclareLaunchArgument("world_xyz", default_value="0 0 0", description="world -> base_link translation, metres"),

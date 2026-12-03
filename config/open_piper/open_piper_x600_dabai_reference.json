@@ -1,6 +1,6 @@
 {
   "model": "open_piper_x600_dabai",
-  "frame_schema_version": 2,
+  "frame_schema_version": 3,
   "status": "all-fixed semantic physical geometry reference",
   "source_sha256": "b09b4b70531906b421b72e6fd0dbf733db16aed381502fe51c7c608e6e70746e",
   "camera_type": "dabai",

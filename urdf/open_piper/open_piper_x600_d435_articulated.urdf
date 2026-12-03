@@ -135,21 +135,12 @@
     </collision>
     <visual name="left_arm_link_6_visual_1">
       <geometry>
-        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x600_d435/shape_002_m_d088_180006_a.stl" />
-      </geometry>
-      <material name="left_arm_link_6_material_1">
-        <color rgba="0.52 0.55 0.6 1" />
-      </material>
-      <origin xyz="0.000525530403005 0.132528842735 -0.137703022838" rpy="-3.13023211009 -0.00494406704889 -1.63563776742e-06" />
-    </visual>
-    <visual name="left_arm_link_6_visual_2">
-      <geometry>
         <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x600_d435/shape_009_component.stl" />
       </geometry>
-      <material name="left_arm_link_6_material_2">
+      <material name="left_arm_link_6_material_1">
         <color rgba="0.24 0.26 0.29 1" />
       </material>
-      <origin xyz="4.46275238986e-11 4.33525406965e-05 1.52288521035e-06" rpy="-0.000336161035439 0.000336161710255 -2.35619383188" />
+      <origin xyz="4.64045468718e-11 4.3352540649e-05 1.5228885118e-06" rpy="-0.000336161023991 0.000336161720707 -2.35619383189" />
     </visual>
   </link>
   <link name="right_arm_base_link">
@@ -286,21 +277,12 @@
     </collision>
     <visual name="right_arm_link_6_visual_1">
       <geometry>
-        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x600_d435/shape_002_m_d088_180006_a.stl" />
-      </geometry>
-      <material name="right_arm_link_6_material_1">
-        <color rgba="0.52 0.55 0.6 1" />
-      </material>
-      <origin xyz="0.000525530407016 0.132529071888 -0.138185039707" rpy="-3.13023211008 -0.00494406706256 -1.63564100839e-06" />
-    </visual>
-    <visual name="right_arm_link_6_visual_2">
-      <geometry>
         <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x600_d435/shape_009_component.stl" />
       </geometry>
-      <material name="right_arm_link_6_material_2">
+      <material name="right_arm_link_6_material_1">
         <color rgba="0.24 0.26 0.29 1" />
       </material>
-      <origin xyz="4.62455629346e-11 4.33525402342e-05 1.52288902802e-06" rpy="-0.000336161027973 0.000336161722123 -2.35619383189" />
+      <origin xyz="4.52743953439e-11 4.33525410967e-05 1.52288557892e-06" rpy="-0.000336161030115 0.000336161710131 -2.35619383189" />
     </visual>
   </link>
   <link name="base_link">
@@ -362,7 +344,7 @@
       <material name="left_gripper_link_material_0">
         <color rgba="0.24 0.26 0.29 1" />
       </material>
-      <origin xyz="-0.0073370799826 -0.00192130415091 -0.0112533483427" rpy="-1.5707963267 1.47288335576 9.55878917925e-11" />
+      <origin xyz="-0.00733707998262 -0.00192130415091 -0.0112533483427" rpy="-1.57079632676 1.47288335576 2.98193111614e-11" />
     </visual>
   </link>
   <link name="right_gripper_link">
@@ -373,7 +355,7 @@
       <material name="right_gripper_link_material_0">
         <color rgba="0.24 0.26 0.29 1" />
       </material>
-      <origin xyz="-0.00733707998257 -0.00192130415091 -0.0112533483427" rpy="-1.57079632677 1.47288335576 2.63177416388e-11" />
+      <origin xyz="-0.00733707998264 -0.00192130415091 -0.0112533483427" rpy="-1.57079632679 1.47288335576 5.51400536725e-12" />
     </visual>
   </link>
   <link name="left_wrist_camera_link">
@@ -384,7 +366,7 @@
       <material name="left_wrist_camera_link_material_0">
         <color rgba="0.12 0.13 0.15 1" />
       </material>
-      <origin xyz="0.0121091151274 -1.54600508895e-07 -0.00310150965573" rpy="1.82194920616 -4.29261409181e-12 1.57079632679" />
+      <origin xyz="0.0121091151274 -1.54600473479e-07 -0.00310150965575" rpy="1.82194920616 -7.85369169497e-12 1.5707963268" />
     </visual>
   </link>
   <link name="right_wrist_camera_link">
@@ -395,7 +377,29 @@
       <material name="right_wrist_camera_link_material_0">
         <color rgba="0.12 0.13 0.15 1" />
       </material>
-      <origin xyz="0.0121091151273 -1.54600547642e-07 -0.00310150965569" rpy="1.82194920616 -7.51215553557e-12 1.5707963268" />
+      <origin xyz="0.0121091151274 -1.54600535651e-07 -0.00310150965566" rpy="1.82194920616 -5.48337037358e-12 1.57079632679" />
+    </visual>
+  </link>
+  <link name="left_wrist_camera_bracket_link">
+    <visual name="left_wrist_camera_bracket_link_visual_0">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x600_d435/shape_002_m_d088_180006_a.stl" />
+      </geometry>
+      <material name="left_wrist_camera_bracket_link_material_0">
+        <color rgba="0.52 0.55 0.6 1" />
+      </material>
+      <origin xyz="-0.147779543963 0.0155133657725 -0.197975025325" rpy="1.67959324251 -0.000483313227626 -1.56587593963" />
+    </visual>
+  </link>
+  <link name="right_wrist_camera_bracket_link">
+    <visual name="right_wrist_camera_bracket_link_visual_0">
+      <geometry>
+        <mesh filename="package://open_piper_description/meshes/open_piper/open_piper_x600_d435/shape_002_m_d088_180006_a.stl" />
+      </geometry>
+      <material name="right_wrist_camera_bracket_link_material_0">
+        <color rgba="0.52 0.55 0.6 1" />
+      </material>
+      <origin xyz="-0.147779543962 0.0155133657725 -0.197975025326" rpy="1.67959324251 -0.000483313227617 -1.56587593963" />
     </visual>
   </link>
   <joint name="left_arm_joint_1" type="revolute">
@@ -505,21 +509,31 @@
   <joint name="left_gripper_link_mount_joint" type="fixed">
     <parent link="left_arm_link_6" />
     <child link="left_gripper_link" />
-    <origin xyz="1.87097054516e-09 -0.0025629215773 0.0733845204718" rpy="-5.04785748156e-09 -1.47335875973 1.57079704662" />
+    <origin xyz="1.87160176246e-09 -0.00256292157729 0.0733845204751" rpy="-5.20703783734e-09 -1.47335875973 1.57079704678" />
   </joint>
   <joint name="right_gripper_link_mount_joint" type="fixed">
     <parent link="right_arm_link_6" />
     <child link="right_gripper_link" />
-    <origin xyz="1.87157644937e-09 -0.00256292157799 0.0733845204756" rpy="-5.18839259808e-09 -1.47335875973 1.57079704676" />
+    <origin xyz="1.87134391316e-09 -0.00256292157661 0.0733845204722" rpy="-5.0856570768e-09 -1.47335875972 1.57079704666" />
+  </joint>
+  <joint name="left_wrist_camera_bracket_link_mount_joint" type="fixed">
+    <parent link="left_arm_link_6" />
+    <child link="left_wrist_camera_bracket_link" />
+    <origin xyz="0.016039026661 -0.050130614105 0.0286352561175" rpy="-5.20703783734e-09 -1.47335875973 1.57079704678" />
+  </joint>
+  <joint name="right_wrist_camera_bracket_link_mount_joint" type="fixed">
+    <parent link="right_arm_link_6" />
+    <child link="right_wrist_camera_bracket_link" />
+    <origin xyz="0.0160390266604 -0.0501303849517 0.0281532392407" rpy="-5.0856570768e-09 -1.47335875972 1.57079704666" />
   </joint>
   <joint name="left_wrist_camera_link_mount_joint" type="fixed">
-    <parent link="left_arm_link_6" />
+    <parent link="left_wrist_camera_bracket_link" />
     <child link="left_wrist_camera_link" />
-    <origin xyz="0.029999900151 -0.0765124484254 0.0323479227734" rpy="-5.04785748156e-09 -1.47335875973 1.57079704662" />
+    <origin xyz="0.00112853931486 -0.0139608546351 0.0266178887469" rpy="0 0 0" />
   </joint>
   <joint name="right_wrist_camera_link_mount_joint" type="fixed">
-    <parent link="right_arm_link_6" />
+    <parent link="right_wrist_camera_bracket_link" />
     <child link="right_wrist_camera_link" />
-    <origin xyz="0.029999900152 -0.0765122192733 0.0318659059036" rpy="-5.18839259808e-09 -1.47335875973 1.57079704676" />
+    <origin xyz="0.00112853931486 -0.0139608546351 0.0266178887469" rpy="0 0 0" />
   </joint>
 </robot>

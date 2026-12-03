@@ -86,20 +86,21 @@ ros2 launch open_piper_description display_open_piper.launch.py \
 
 | `mode` | 对应文件 | 用途 |
 |---|---|---|
-| `articulated` | `<configuration>_articulated.urdf.xacro` / `.urdf` | 12 轴可动模型；关节运动、TF 和算法原型 |
-| `reference` | `<configuration>_reference.urdf` | 完整固定装配；整机外形和附件位置查看 |
-| `raw` | `<configuration>_static.urdf` | 固定装配，额外保留原始相机视野示意几何 |
+| `articulated` | `<configuration>_articulated.urdf.xacro` / `.urdf` | 12 轴可动模型；初始 12 个关节角均为 0 |
+| `static` | `<configuration>_static.urdf` | 将可动模型固定在同一零关节角姿态，适合无关节发布器的静态显示 |
+| `reference` | `<configuration>_reference.urdf` | 原始 CAD 装配参考；保持 STEP 中的装配姿态，不保证等于 URDF 零位 |
+| `raw` | `<configuration>_raw.urdf` | 原始固定装配，额外保留相机视野示意几何 |
 
-通常选用 `articulated` 或 `reference`。`raw` 中的大尺寸视野表面可能遮挡整机，不适合作为常规显示模式。
+检查零位时选用 `articulated` 或 `static`。`reference`/`raw` 是 CAD 装配参考，姿态可能与 URDF 的零关节角不同；`raw` 中的大尺寸视野表面也可能遮挡整机。
 
-**省略所有参数时，默认加载 `open_piper_x600_d435` 的 `reference` 模型，不会显示关节滑条。**
+**省略所有参数时，默认加载 `open_piper_x600_d435` 的 `articulated` 模型，关节初始值为零。**
 
 ## 3. Launch 参数
 
 | 参数 | 默认值 | 说明 |
 |---|---|---|
 | `configuration` | `open_piper_x600_d435` | 上表中的模型配置名称 |
-| `mode` | `reference` | `articulated`、`reference` 或 `raw` |
+| `mode` | `articulated` | `articulated`、`static`、`reference` 或 `raw` |
 | `use_gui` | `true` | 可动模式是否使用关节滑条；`false` 仍会启动非 GUI 关节状态发布节点 |
 | `with_rviz` | `true` | 是否启动 RViz |
 | `with_world` | `false` | 是否添加 `world → base_link` 固定变换 |
@@ -149,16 +150,18 @@ base_link
 ├── left_arm_base_link
 │   └── left_arm_link_1 → … → left_arm_link_6
 │                              ├── left_gripper_link
-│                              └── left_wrist_camera_link
+│                              └── left_wrist_camera_bracket_link
+│                                  └── left_wrist_camera_link
 └── right_arm_base_link
     └── right_arm_link_1 → … → right_arm_link_6
                                ├── right_gripper_link
-                               └── right_wrist_camera_link
+                               └── right_wrist_camera_bracket_link
+                                   └── right_wrist_camera_link
 ```
 
-可动模型共 21 个 link、12 个转动关节及 8 个固定关节。`reference` 和 `raw` 只有 9 个固定功能框架，没有用于运动的 `arm_link_1…6`。
+可动模型共 23 个 link、12 个转动关节及 10 个固定关节；`static` 使用相同的 23 个 link，并将 22 个连接全部固定在零角状态。`reference` 和 `raw` 是原始 CAD 装配的 11 个固定功能框架，没有用于运动的 `arm_link_1…6`。
 
-相机框架原点位于实体外壳包围盒中心；夹爪框架原点位于夹爪外壳包围盒中心。在初始展示姿态下，相机和夹爪框架的轴向与整机基座一致，腕部附件随后随对应 `arm_link_6` 刚性运动。
+相机框架原点位于实体外壳包围盒中心；夹爪框架原点位于夹爪外壳包围盒中心。左右腕部支架各有独立的 `*_wrist_camera_bracket_link`，相机固定挂在支架下。普通 Piper 的可动/静态零位模型中，夹爪、支架与腕部相机的 +Y 轴均与对应 `arm_link_6`（J6）的 +Y 轴对齐。相机与支架保持刚性安装关系。普通 Piper 的相机/支架位置按原始 STEP 中相对于夹爪的安装偏移重新表达，使零位支架处于夹爪上方；本次仅平移该总成，保留已对齐的姿态，J6 和夹爪位姿不变。Piper X 已恢复修改前的原 CAD 夹爪、相机与支架安装位置和朝向，不应用上述 Y 轴修正；保留独立支架 TF 与关节全零设置。`reference`/`raw` 则保留原始 CAD 装配几何。以上是模型显示/框架约定，不是硬件安装标定。
 
 **相机机身框架不是光学框架，夹爪框架不是工具中心点（TCP）。** 接入视觉或抓取算法时，需要另外提供实际光学框架、标定外参或任务所需 TCP。
 
@@ -171,7 +174,8 @@ ros2 run tf2_ros tf2_echo base_link left_arm_link_6
 查询左腕相机相对于左臂末端的固定安装关系：
 
 ```bash
-ros2 run tf2_ros tf2_echo left_arm_link_6 left_wrist_camera_link
+ros2 run tf2_ros tf2_echo left_arm_link_6 left_wrist_camera_bracket_link
+ros2 run tf2_ros tf2_echo left_wrist_camera_bracket_link left_wrist_camera_link
 ```
 
 以上查询需先启动 `mode:=articulated`。
@@ -196,7 +200,7 @@ right_arm_joint_4 right_arm_joint_5 right_arm_joint_6
 config/open_piper/<configuration>_joint_defaults.yaml
 ```
 
-其中 `zeros` 字段设置关节状态发布节点的初始显示角度，**不表示硬件校准零位**。如需修改初始显示姿态，可编辑对应 YAML，重新构建功能包后再启动。
+其中所有 `zeros` 字段默认为 `0`，对应各 Piper 源 URDF 的关节坐标系；**不表示硬件校准零位**。`static` 模型由可动模型在同一零角状态下固定生成。`reference`/`raw` 则保留 CAD 原始装配姿态。
 
 查看关节状态：
 
@@ -280,7 +284,8 @@ open_piper_description/
 │   ├── <configuration>_articulated.urdf.xacro
 │   ├── <configuration>_articulated.urdf
 │   ├── <configuration>_reference.urdf
-│   └── <configuration>_static.urdf
+│   ├── <configuration>_static.urdf
+│   └── <configuration>_raw.urdf
 ├── meshes/open_piper/                         # 整机附件网格
 ├── vendor/agx_arm_urdf/                       # 单臂模型所需网格
 ├── config/open_piper/<configuration>_joint_defaults.yaml
@@ -294,7 +299,7 @@ URDF 通过 `package://open_piper_description/...` 引用网格，使用时应�
 |---|---|
 | 提示找不到功能包 | 确认已构建并加载 `install/setup.bash`；运行 `ros2 pkg prefix open_piper_description` |
 | RViz 中没有模型或提示 TF 错误 | 默认 Fixed Frame 应为 `base_link`；如果选 `world`，需要对应世界变换 |
-| 没有关节滑条 | 使用 `mode:=articulated use_gui:=true`；默认 `reference` 不提供滑条 |
+| 没有关节滑条 | 使用 `mode:=articulated use_gui:=true`；`static`、`reference` 和 `raw` 均为固定模型 |
 | 模型显示但关节不动 | 检查 `/joint_states`，确认名称和时间戳正确，并且只有一个预期的状态数据源 |
 | 在服务器上 GUI 启动失败 | 添加 `use_gui:=false with_rviz:=false` |
 | 外形被大面积表面遮挡 | 将 `mode:=raw` 改为 `mode:=reference` 或 `articulated` |

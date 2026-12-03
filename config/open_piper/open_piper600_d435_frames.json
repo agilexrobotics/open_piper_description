@@ -1,5 +1,5 @@
 {
-  "frame_schema_version": 2,
+  "frame_schema_version": 3,
   "model": "open_piper600_d435",
   "source_sha256": "d74ba43e911eb191b6af03e5244d68b152a677bdea55c0aa16300314e4d57e87",
   "root_frame": "base_link",
@@ -40,8 +40,9 @@
       1.0
     ]
   ],
-  "camera_frames": "physical enclosure bounding-box centers; body axes aligned to base at nominal pose; NOT optical frames or calibration",
-  "gripper_frames": "CAD gripper bounding-box centers; body axes aligned to base at nominal pose; locked, NOT TCP",
+  "camera_frames": "physical enclosure bounding-box centers; raw/reference axes aligned to base; articulated/static wrist +Y aligned to link_6 +Y; NOT optical frames or calibration",
+  "wrist_camera_bracket_frames": "CAD bracket bounding-box centers; camera fixed to bracket; articulated/static bracket +Y aligned to link_6 +Y; Piper placement preserves source CAD gripper-relative mount, Piper X retains the camera-center correction",
+  "gripper_frames": "CAD gripper bounding-box centers; raw/reference axes aligned to base; articulated/static +Y aligned to link_6 +Y; locked, NOT TCP",
   "world_frame": "optional identity placeholder, configurable in launch; NOT measured lab extrinsics",
   "components": [
     {
@@ -140,7 +141,7 @@
     {
       "source_link": "cad_04_m_d088_180006_a",
       "source_product": "M-D088-180006-A",
-      "semantic_role": "right_arm_link_6",
+      "semantic_role": "right_wrist_camera_bracket_link",
       "source_pose_cad_m": [
         [
           -0.9977982154703372,
@@ -171,7 +172,7 @@
     {
       "source_link": "cad_05_m_d088_180006_a",
       "source_product": "M-D088-180006-A",
-      "semantic_role": "left_arm_link_6",
+      "semantic_role": "left_wrist_camera_bracket_link",
       "source_pose_cad_m": [
         [
           -0.9977982154703372,
@@ -495,14 +496,14 @@
       },
       {
         "source_link": "cad_04_m_d088_180006_a",
-        "target_link": "right_arm_base_link",
-        "visual_name": "right_arm_base_link_visual_1",
+        "target_link": "right_wrist_camera_bracket_link",
+        "visual_name": "right_wrist_camera_bracket_link_visual_0",
         "mesh": "package://open_piper_description/meshes/open_piper/open_piper600_d435/shape_003_m_d088_180006_a.stl"
       },
       {
         "source_link": "cad_05_m_d088_180006_a",
-        "target_link": "left_arm_base_link",
-        "visual_name": "left_arm_base_link_visual_1",
+        "target_link": "left_wrist_camera_bracket_link",
+        "visual_name": "left_wrist_camera_bracket_link_visual_0",
         "mesh": "package://open_piper_description/meshes/open_piper/open_piper600_d435/shape_003_m_d088_180006_a.stl"
       },
       {
@@ -575,14 +576,14 @@
       },
       {
         "source_link": "cad_04_m_d088_180006_a",
-        "target_link": "right_arm_base_link",
-        "visual_name": "right_arm_base_link_visual_1",
+        "target_link": "right_wrist_camera_bracket_link",
+        "visual_name": "right_wrist_camera_bracket_link_visual_0",
         "mesh": "package://open_piper_description/meshes/open_piper/open_piper600_d435/shape_003_m_d088_180006_a.stl"
       },
       {
         "source_link": "cad_05_m_d088_180006_a",
-        "target_link": "left_arm_base_link",
-        "visual_name": "left_arm_base_link_visual_1",
+        "target_link": "left_wrist_camera_bracket_link",
+        "visual_name": "left_wrist_camera_bracket_link_visual_0",
         "mesh": "package://open_piper_description/meshes/open_piper/open_piper600_d435/shape_003_m_d088_180006_a.stl"
       },
       {
@@ -643,14 +644,82 @@
     "articulated": [
       {
         "source_link": "cad_04_m_d088_180006_a",
-        "target_link": "right_arm_link_6",
-        "visual_name": "right_arm_link_6_visual_1",
+        "target_link": "right_wrist_camera_bracket_link",
+        "visual_name": "right_wrist_camera_bracket_link_visual_0",
         "mesh": "package://open_piper_description/meshes/open_piper/open_piper600_d435/shape_003_m_d088_180006_a.stl"
       },
       {
         "source_link": "cad_05_m_d088_180006_a",
-        "target_link": "left_arm_link_6",
-        "visual_name": "left_arm_link_6_visual_1",
+        "target_link": "left_wrist_camera_bracket_link",
+        "visual_name": "left_wrist_camera_bracket_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper600_d435/shape_003_m_d088_180006_a.stl"
+      },
+      {
+        "source_link": "cad_06_component",
+        "target_link": "mast_link",
+        "visual_name": "mast_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper600_d435/shape_004_component.stl"
+      },
+      {
+        "source_link": "cad_07_m_d088_180003_a",
+        "target_link": "base_link",
+        "visual_name": "base_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper600_d435/shape_005_m_d088_180003_a.stl"
+      },
+      {
+        "source_link": "cad_08_m_d088_180005_a",
+        "target_link": "mast_link",
+        "visual_name": "mast_link_visual_1",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper600_d435/shape_006_m_d088_180005_a.stl"
+      },
+      {
+        "source_link": "cad_09_intelrealsense_d435",
+        "target_link": "mast_camera_link",
+        "visual_name": "mast_camera_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper600_d435/shape_007_intelrealsense_d435_body.stl"
+      },
+      {
+        "source_link": "cad_10_intelrealsense_d435",
+        "target_link": "right_wrist_camera_link",
+        "visual_name": "right_wrist_camera_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper600_d435/shape_007_intelrealsense_d435_body.stl"
+      },
+      {
+        "source_link": "cad_11_intelrealsense_d435",
+        "target_link": "left_wrist_camera_link",
+        "visual_name": "left_wrist_camera_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper600_d435/shape_007_intelrealsense_d435_body.stl"
+      },
+      {
+        "source_link": "cad_14_m_d088_180007_b",
+        "target_link": "mast_link",
+        "visual_name": "mast_link_visual_2",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper600_d435/shape_009_m_d088_180007_b.stl"
+      },
+      {
+        "source_link": "left_cad_gripper",
+        "target_link": "left_gripper_link",
+        "visual_name": "left_gripper_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper600_d435/shape_008_n_20260804_1.stl"
+      },
+      {
+        "source_link": "right_cad_gripper",
+        "target_link": "right_gripper_link",
+        "visual_name": "right_gripper_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper600_d435/shape_008_n_20260804_1.stl"
+      }
+    ],
+    "static": [
+      {
+        "source_link": "cad_04_m_d088_180006_a",
+        "target_link": "right_wrist_camera_bracket_link",
+        "visual_name": "right_wrist_camera_bracket_link_visual_0",
+        "mesh": "package://open_piper_description/meshes/open_piper/open_piper600_d435/shape_003_m_d088_180006_a.stl"
+      },
+      {
+        "source_link": "cad_05_m_d088_180006_a",
+        "target_link": "left_wrist_camera_bracket_link",
+        "visual_name": "left_wrist_camera_bracket_link_visual_0",
         "mesh": "package://open_piper_description/meshes/open_piper/open_piper600_d435/shape_003_m_d088_180006_a.stl"
       },
       {
@@ -709,6 +778,133 @@
       }
     ]
   },
+  "wrist_camera_mount_position": {
+    "version": 1,
+    "source": "source STEP assembly camera/bracket poses relative to the CAD gripper frame",
+    "method": "translate the rigid camera/bracket assembly to its CAD gripper-relative mount; preserve aligned orientations and J6/gripper transforms",
+    "arms": {
+      "left": {
+        "reference_frame": "left_gripper_link",
+        "cad_camera_in_gripper_m": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -0.04249423849648751
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.03516792567186461
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.06921556712111485
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "cad_bracket_in_gripper_m": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -0.04750625095357586
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.01934221379312684
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.04528343396410586
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation_delta_in_j6_m": [
+          -0.06240156997086002,
+          0.04255992623280836,
+          0.00042072120832440524
+        ]
+      },
+      "right": {
+        "reference_frame": "right_gripper_link",
+        "cad_camera_in_gripper_m": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -0.042494238496486564
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.03516792567186455
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.06921556712111762
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "cad_bracket_in_gripper_m": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            -0.047506250953575885
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -0.019342213793126783
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.04528343396410714
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation_delta_in_j6_m": [
+          -0.06240156997086127,
+          0.04255992623281074,
+          0.00042072120832442605
+        ]
+      }
+    }
+  },
   "legacy_link_mapping": {
     "world": "base_link",
     "cad_frame": "base_link",
@@ -726,8 +922,8 @@
     "left_link4": "right_arm_link_4",
     "left_link5": "right_arm_link_5",
     "left_link6": "right_arm_link_6",
-    "cad_04_m_d088_180006_a": "right_arm_link_6",
-    "cad_05_m_d088_180006_a": "left_arm_link_6",
+    "cad_04_m_d088_180006_a": "right_wrist_camera_bracket_link",
+    "cad_05_m_d088_180006_a": "left_wrist_camera_bracket_link",
     "cad_06_component": "mast_link",
     "cad_07_m_d088_180003_a": "base_link",
     "cad_08_m_d088_180005_a": "mast_link",

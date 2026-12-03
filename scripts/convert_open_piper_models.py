@@ -19,7 +19,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
-from open_piper_frames import FRAME_SCHEMA_VERSION
+from open_piper_frames import FRAME_SCHEMA_VERSION, PIPER_WRIST_MOUNT_POSITION_VERSION, PIPER_X_WRIST_MOUNT_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -124,15 +124,26 @@ def main():
                           "shared_raw_meshes": len(manifest['meshes'])})
             reference = ROOT / "urdf/open_piper" / f"{name}_reference.urdf"
             articulated = ROOT / "urdf/open_piper" / f"{name}_articulated.urdf"
+            static = ROOT / "urdf/open_piper" / f"{name}_static.urdf"
             frames_path = ROOT / "config/open_piper" / f"{name}_frames.json"
             schema = json.loads(frames_path.read_text()).get('frame_schema_version') if frames_path.exists() else None
             kinematics_path = ROOT / "config/open_piper" / f"{name}_kinematics.json"
             prior_kinematics = json.loads(kinematics_path.read_text()) if kinematics_path.exists() else {}
             articulation_current = (prior_kinematics.get('frame_schema_version') == FRAME_SCHEMA_VERSION and
                                     prior_kinematics.get('source_sha256') == manifest['source_sha256'])
+            if prior_kinematics.get('arm_type') == 'piper':
+                articulation_current = (articulation_current and
+                    prior_kinematics.get('wrist_camera_mount_position', {}).get('version') ==
+                    PIPER_WRIST_MOUNT_POSITION_VERSION)
+            if prior_kinematics.get('arm_type') == 'piper_x':
+                articulation_current = (articulation_current and
+                    prior_kinematics.get('wrist_accessory_mount_restoration', {}).get('version') ==
+                    PIPER_X_WRIST_MOUNT_VERSION)
             entry['frame_schema_version'] = FRAME_SCHEMA_VERSION
             articulation_ok = True
-            if args.force or args.rebuild_workcell or schema != FRAME_SCHEMA_VERSION or not articulation_current or not reference.exists() or not articulated.exists():
+            if (args.force or args.rebuild_workcell or schema != FRAME_SCHEMA_VERSION or
+                    not articulation_current or not reference.exists() or
+                    not articulated.exists() or not static.exists()):
                 builder = [sys.executable, ROOT / "scripts/build_open_piper_workcell.py",
                            "--manifest", manifest_path, "--force"]
                 try:
@@ -146,6 +157,11 @@ def main():
             entry['models']['reference'] = validate_urdf(reference)
             if articulation_ok and articulated.exists():
                 entry['models']['articulated'] = validate_urdf(articulated)
+                if not static.exists():
+                    raise FileNotFoundError(f"Zero-pose static model was not generated: {static}")
+                entry['models']['static'] = validate_urdf(static)
+                if entry['models']['static']['movable_joints'] != 0:
+                    raise ValueError("Static zero-pose model must contain only fixed joints")
                 xacro = shutil.which('xacro')
                 check = shutil.which('check_urdf')
                 if xacro:
@@ -170,7 +186,7 @@ def main():
                                    capture_output=True, text=True, env=env)
                     record['check_urdf'] = 'passed'
             if args.preview:
-                for mode in ('reference', 'articulated'):
+                for mode in ('reference', 'articulated', 'static'):
                     if mode not in entry['models']:
                         continue
                     target = ROOT / "img" / f"{name}_{mode}.png"
@@ -181,9 +197,9 @@ def main():
                     run_stage(render, logs / f"{name}_{mode}_preview.log", env)
                     entry['previews'].append(target.relative_to(ROOT).as_posix())
             if not args.preview:
-                entry['previews'] = [f"img/{name}_{mode}.png" for mode in ('reference', 'articulated')
+                entry['previews'] = [f"img/{name}_{mode}.png" for mode in ('reference', 'articulated', 'static')
                                      if (ROOT / f"img/{name}_{mode}.png").exists()]
-            entry['status'] = 'reference_and_articulated' if 'articulated' in entry['models'] else 'reference_only'
+            entry['status'] = 'all_models_validated' if 'static' in entry['models'] else 'reference_only'
         except Exception as exc:
             entry['errors'].append({"stage": "conversion", "message": str(exc)})
             entry['status'] = 'failed'
@@ -191,7 +207,7 @@ def main():
         errors.extend(entry['errors'])
         print(entry['status'], f"{entry['elapsed_seconds']}s", flush=True)
         catalog_path.write_text(json.dumps({"schema_version": 1, "source_directory": str(args.source_dir.resolve()),
-                                            "description": "CAD references and non-calibrated 12-axis visualization prototypes",
+                                            "description": "CAD references, zero-pose static models, and non-calibrated 12-axis visualization prototypes",
                                             "models": [catalog[k] for k in sorted(catalog)]},
                                            ensure_ascii=False, indent=2) + "\n")
     print(f"\nCatalog: {catalog_path}\nModels: {len(catalog)}; stage errors this run: {len(errors)}", flush=True)
